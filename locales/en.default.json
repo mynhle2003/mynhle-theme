@@ -260,6 +260,7 @@
   "slideshow": {
     "go_to_slide": "Go to slide {{ index }}",
     "next": "Next slide",
+    "next_section": "Navigate to next section",
     "pagination": "Slideshow pagination",
     "pause": "Pause slideshow",
     "previous": "Previous slide",

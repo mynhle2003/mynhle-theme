@@ -11,7 +11,7 @@
 %}
 
 <jovie-slideshow-video
-  class="slideshow color-scheme color-{{ section.settings.color_scheme.id }}{% if section.settings.section_width == 'full' %} full-width{% endif %}{% if section.settings.enable_image_zoom %} slideshow--image-zoom{% endif %} slideshow--style-{{ section.settings.slideshow_style }} slideshow--height-desktop-{{ section.settings.height_desktop }} slideshow--height-mobile-{{ section.settings.height_mobile }}"
+  class="slideshow color-scheme color-{{ section.settings.color_scheme.id }}{% if section.settings.section_width == 'full' %} full-width{% endif %} slideshow--style-{{ section.settings.slideshow_style }} slideshow--height-desktop-{{ section.settings.height_desktop }} slideshow--height-mobile-{{ section.settings.height_mobile }}"
   style="
     --slideshow-gap: {{ section.settings.slide_gap }}px;
     --slideshow-desktop-ratio: {{ desktop_ratio }};
@@ -63,7 +63,7 @@
         %}
 
         <article
-          class="slideshow__slide swiper-slide color-scheme color-{{ block.settings.color_scheme.id }} slideshow__slide--desktop-{{ block.settings.content_position }} slideshow__slide--mobile-{{ block.settings.content_position_mobile }} slideshow__slide--align-{{ block.settings.content_alignment }}"
+          class="slideshow__slide swiper-slide color-scheme color-{{ block.settings.color_scheme.id }} slideshow__slide--desktop-{{ block.settings.content_position }} slideshow__slide--mobile-{{ block.settings.content_position_mobile }} slideshow__slide--align-{{ block.settings.content_alignment }}{% if block.settings.video == blank %} slideshow__slide--image{% else %} slideshow__slide--video{% endif %}"
           style="
             --slideshow-overlay-color: {{ block.settings.overlay_color }};
             --slideshow-overlay-opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};
@@ -294,13 +294,6 @@
       "unit": "s",
       "label": "Time between slides",
       "default": 5
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_image_zoom",
-      "label": "Enable image zoom animation",
-      "info": "Inactive images are enlarged and smoothly return to their original size when active.",
-      "default": true
     },
     {
       "type": "range",

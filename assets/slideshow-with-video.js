@@ -1,6 +1,7 @@
 import Swiper from './swiper-12.2.0.min.mjs';
 import A11y from './swiper-12.2.0-a11y.min.mjs';
 import Parallax from './swiper-12.2.0-parallax.min.mjs';
+import EffectFade from './swiper-12.2.0-effect-fade.min.mjs';
 
 class JovieSlideshow extends HTMLElement {
   connectedCallback() {
@@ -76,6 +77,7 @@ class JovieSlideshow extends HTMLElement {
     const slideCount = this.slider.querySelectorAll('.swiper-slide').length;
     this.slideCount = slideCount;
     const desktopSlides = this.dataset.desktopStyle === 'double' ? 2 : 1;
+    const useFade = desktopSlides === 1;
     this.autoplayEnabled = this.dataset.autoplay === 'true' && !this.reduceMotion.matches && slideCount > 1;
     this.autoplayManuallyPaused = !this.autoplayEnabled;
     this.autoplayDelay = Math.max(1, Number.parseInt(this.dataset.autoplayDelay, 10) || 5) * 1000;
@@ -84,10 +86,14 @@ class JovieSlideshow extends HTMLElement {
     this.classList.add('slideshow--ready');
 
     this.swiper = new Swiper(this.slider, {
-      modules: [A11y, Parallax],
-      slidesPerView: 1,
+      modules: [A11y, Parallax, EffectFade],
+      effect: useFade ? 'fade' : 'slide',
+      slidesPerView: useFade ? 1 : desktopSlides,
       spaceBetween: gap,
       speed: this.reduceMotion.matches ? 0 : 1000,
+      fadeEffect: {
+        crossFade: false,
+      },
       loop: slideCount > desktopSlides,
       parallax: true,
       watchOverflow: true,
@@ -98,7 +104,7 @@ class JovieSlideshow extends HTMLElement {
       },
       breakpoints: {
         750: {
-          slidesPerView: desktopSlides,
+          slidesPerView: useFade ? 1 : desktopSlides,
         },
       },
     });
