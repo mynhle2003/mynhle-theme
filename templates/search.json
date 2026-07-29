@@ -11,7 +11,24 @@
   "sections": {
     "main": {
       "type": "search",
-      "settings": {}
+      "settings": {
+        "enable_prefix_search": true,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "filter_button_style": "primary",
+        "open_filter_groups": "Price, Material",
+        "show_article_image": true,
+        "article_image_ratio": "portrait",
+        "show_article_date": true,
+        "show_article_author": false,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "column_gap": 12,
+        "row_gap": 56,
+        "padding_top": 88,
+        "padding_bottom": 96,
+        "color_scheme": ""
+      }
     }
   },
   "order": [

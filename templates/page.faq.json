@@ -1,0 +1,173 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made here may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "FAQs",
+            "heading_size": "h1",
+            "heading_tag": "h1",
+            "alignment": "center"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Find answers to our most common questions.</p>",
+            "text_size": "small"
+          }
+        }
+      },
+      "block_order": ["heading", "text"],
+      "settings": {
+        "content_position": "center",
+        "content_width": 680,
+        "section_width": "full",
+        "height_desktop": 480,
+        "height_tablet": 360,
+        "height_mobile": 320,
+        "overlay_color": "#181818",
+        "overlay_opacity": 0,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "icon_with_text": {
+      "type": "icon-with-text",
+      "blocks": {
+        "category_orders": {
+          "type": "item",
+          "settings": {
+            "title": "Order & Shipping",
+            "icon": "shopify://shop_images/faq-icon1.png",
+            "anchor_id": "orders"
+          }
+        },
+        "category_returns": {
+          "type": "item",
+          "settings": {
+            "title": "Account & Returns",
+            "icon": "shopify://shop_images/faq-icon2.png",
+            "anchor_id": "returns"
+          }
+        },
+        "category_products": {
+          "type": "item",
+          "settings": {
+            "title": "Product Information",
+            "icon": "shopify://shop_images/faq-icon3.png",
+            "anchor_id": "products"
+          }
+        },
+        "category_gifts": {
+          "type": "item",
+          "settings": {
+            "title": "Gift Cards",
+            "icon": "shopify://shop_images/faq-icon4.png",
+            "anchor_id": "gifts"
+          }
+        }
+      },
+      "block_order": [
+        "category_orders",
+        "category_returns",
+        "category_products",
+        "category_gifts"
+      ],
+      "settings": {
+        "section_width": "full",
+        "color_scheme": "scheme-1",
+        "heading": "Browse By Category"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "group_orders": {
+          "type": "group_heading",
+          "settings": {
+            "heading": "Order & Shipping",
+            "heading_tag": "h2",
+            "anchor_id": "orders",
+            "description": "<p>Everything you need to know about placing and receiving your order.</p>"
+          }
+        },
+        "question_track": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order ships, we will email you a tracking link.</p>",
+            "default_open": false
+          }
+        },
+        "question_ship": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order ship?",
+            "answer": "<p>Orders are prepared within 1–2 business days. Tracking details are sent as soon as your parcel leaves our studio.</p>",
+            "default_open": false
+          }
+        },
+        "question_international": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes. Available destinations and delivery estimates are shown at checkout.</p>",
+            "default_open": false
+          }
+        },
+        "group_shipping": {
+          "type": "group_heading",
+          "settings": {
+            "heading": "Shipping",
+            "heading_tag": "h2",
+            "anchor_id": "shipping",
+            "description": "<p>Delivery information for every destination.</p>"
+          }
+        },
+        "question_cost": {
+          "type": "question",
+          "settings": {
+            "question": "How much does shipping cost?",
+            "answer": "<p>Shipping options and pricing are calculated at checkout.</p>",
+            "default_open": false
+          }
+        },
+        "question_address": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change my delivery address?",
+            "answer": "<p>Contact us as soon as possible and we will do our best to help before dispatch.</p>",
+            "default_open": false
+          }
+        }
+      },
+      "block_order": [
+        "group_orders",
+        "question_track",
+        "question_ship",
+        "question_international",
+        "group_shipping",
+        "question_cost",
+        "question_address"
+      ],
+      "settings": {
+        "heading": "",
+        "section_width": "full",
+        "empty_message": "Add FAQ questions from the Theme Editor.",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": ["hero", "icon_with_text", "faq"]
+}

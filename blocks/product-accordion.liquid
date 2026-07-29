@@ -1,0 +1,173 @@
+{% assign product = closest.product | default: product %}
+{% if block.settings.heading != blank %}
+  <details class="product-accordion{% unless block.settings.show_divider %} product-accordion--no-divider{% endunless %}{% if block.settings.show_view_more %} product-accordion--clamped{% endif %}"{% if block.settings.show_view_more %} data-expandable{% endif %} {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+    <summary>
+      <{{ block.settings.html_tag | default: 'h3' }} class="product-accordion__heading product-accordion__jovie-heading--{{ block.settings.heading_size | default: 'small' }} heading--{{ block.settings.heading_size | default: 'small' }} jovie-heading--{{ block.settings.heading_size | default: 'small' }} heading--{{ block.settings.heading_size | default: 'small' }}">{{ block.settings.heading | escape }}</{{ block.settings.html_tag | default: 'h3' }}>
+      <span class="product-accordion__icon" aria-hidden="true">
+        <svg class="product-accordion__icon-svg product-accordion__icon-svg--plus" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        <svg class="product-accordion__icon-svg product-accordion__icon-svg--caret" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <path d="M15 12.5L10 7.5L5 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </summary>
+    {% if block.settings.content_source == 'description' %}
+      {% assign accordion_content = product.description %}
+    {% elsif block.settings.content_source == 'metafield' %}
+      {% assign accordion_metafield = product.metafields[block.settings.metafield_namespace][block.settings.metafield_key] %}
+      {% assign accordion_content = accordion_metafield.value %}
+    {% else %}
+      {% assign accordion_content = block.settings.content %}
+    {% endif %}
+    {% assign content_id = 'ProductAccordion-' | append: section.id | append: '-' | append: block.id %}
+    <div id="{{ content_id }}" class="product-accordion__content rte jovie-text--{{ block.settings.text_size | default: 'medium' }} content-text--{{ block.settings.text_size | default: 'medium' }}"{% if block.settings.show_view_more %} data-expandable-content data-max-height="{{ block.settings.content_max_height }}" style="--expandable-max-height: {{ block.settings.content_max_height }}px;"{% endif %}>{{ accordion_content }}</div>
+    {% if block.settings.show_view_more %}<button class="product-accordion__toggle" type="button" data-expandable-toggle data-view-more-label="{{ 'product.view_more' | t | escape }}" data-view-less-label="{{ 'product.view_less' | t | escape }}" hidden aria-controls="{{ content_id }}" aria-expanded="false">{{ 'product.view_more' | t }}</button>{% endif %}
+  </details>
+{% endif %}
+{% schema %}
+{
+  "name": "Product accordion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Details"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "XX-large"
+        },
+        {
+          "value": "h2",
+          "label": "X-large"
+        },
+        {
+          "value": "h3",
+          "label": "Large"
+        },
+        {
+          "value": "h4",
+          "label": "Medium"
+        },
+        {
+          "value": "h5",
+          "label": "Small"
+        },
+        {
+          "value": "h6",
+          "label": "X-small"
+        }
+      ],
+      "default": "h5"
+    },
+    {
+      "type": "select",
+      "id": "html_tag",
+      "label": "HTML Tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "select",
+      "id": "content_source",
+      "label": "Content source",
+      "options": [
+        {
+          "value": "description",
+          "label": "Product description"
+        },
+        {
+          "value": "metafield",
+          "label": "Product metafield"
+        },
+        {
+          "value": "manual",
+          "label": "Custom content"
+        }
+      ],
+      "default": "description"
+    },
+    {
+      "type": "text",
+      "id": "metafield_namespace",
+      "label": "Metafield namespace",
+      "default": "custom",
+      "visible_if": "{{ block.settings.content_source == 'metafield' }}"
+    },
+    {
+      "type": "text",
+      "id": "metafield_key",
+      "label": "Metafield key",
+      "default": "summary",
+      "visible_if": "{{ block.settings.content_source == 'metafield' }}"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "visible_if": "{{ block.settings.content_source == 'manual' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show divider",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "open_by_default",
+      "label": "Open by default",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_more",
+      "label": "Show View more/Less",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "content_max_height",
+      "label": "Content height before View more",
+      "min": 120,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 240,
+      "visible_if": "{{ block.settings.show_view_more }}"
+    }
+  ]
+}
+{% endschema %}

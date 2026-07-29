@@ -1,0 +1,436 @@
+{% render 'section-stylesheet', asset: 'section-countdown-timer.css', defer_on_home: true %}
+
+{% if section.blocks.size > 0 %}
+  <section
+    class="countdown-timer color-scheme color-{{ section.settings.color_scheme.id }}{% if section.settings.section_width == 'full' %} countdown-timer--full full-width{% endif %} countdown-timer--mobile-{{ section.settings.mobile_alignment }}"
+    style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --countdown-timer-column-gap: {{ section.settings.column_gap }}px;"
+    data-deferred-module="{{ 'section-countdown-timer.js' | asset_url }}"
+  >
+    <div class="countdown-timer__inner section-spacing">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'heading' %}
+            {% if block.settings.heading != blank %}
+              <div class="countdown-timer__heading-block" {{ block.shopify_attributes }}>
+                <{{ block.settings.heading_tag }} class="countdown-timer__heading countdown-timer__jovie-heading--{{ block.settings.heading_size }} heading--{{ block.settings.heading_size }} jovie-heading--{{ block.settings.heading_size }} content-heading--{{ block.settings.alignment }}">
+                  {{ block.settings.heading | escape }}
+                </{{ block.settings.heading_tag }}>
+              </div>
+            {% endif %}
+
+          {% when 'text' %}
+            {% if block.settings.text != blank %}
+              <div class="countdown-timer__text text-block text-block--{{ block.settings.text_size | default: 'medium' }} rte jovie-text--{{ block.settings.text_size | default: 'medium' }} content-text--{{ block.settings.text_size | default: 'medium' }}" {{ block.shopify_attributes }}>
+                {{ block.settings.text }}
+              </div>
+            {% endif %}
+
+          {% when 'countdown' %}
+            {% liquid
+              assign countdown_is_configured = false
+              assign countdown_is_preview = false
+
+              if block.settings.end_at != blank
+                assign countdown_is_configured = true
+              elsif request.design_mode
+                assign countdown_is_preview = true
+              endif
+            %}
+            {% if countdown_is_configured or countdown_is_preview %}
+              <countdown-timer
+                class="countdown-timer__timer"
+                {% if countdown_is_configured %}
+                  data-end-at="{{ block.settings.end_at | escape }}"
+                  data-completion-behavior="{{ block.settings.completion_behavior }}"
+                {% else %}
+                  data-countdown-preview
+                {% endif %}
+                {{ block.shopify_attributes }}
+              >
+                <time
+                  class="countdown-timer__units"
+                  {% if countdown_is_configured %}datetime="{{ block.settings.end_at | escape }}"{% endif %}
+                  data-countdown-units
+                  aria-label="{{ block.settings.aria_label | escape }}"
+                >
+                  <span class="countdown-timer__unit">
+                    <span class="countdown-timer__value" data-countdown-days>{% if countdown_is_preview %}02{% else %}00{% endif %}</span>
+                    <span class="countdown-timer__label">{{ block.settings.days_label | escape }}</span>
+                  </span>
+                  <span class="countdown-timer__unit">
+                    <span class="countdown-timer__value" data-countdown-hours>{% if countdown_is_preview %}16{% else %}00{% endif %}</span>
+                    <span class="countdown-timer__label">{{ block.settings.hours_label | escape }}</span>
+                  </span>
+                  <span class="countdown-timer__unit">
+                    <span class="countdown-timer__value" data-countdown-minutes>{% if countdown_is_preview %}23{% else %}00{% endif %}</span>
+                    <span class="countdown-timer__label">{{ block.settings.minutes_label | escape }}</span>
+                  </span>
+                  <span class="countdown-timer__unit">
+                    <span class="countdown-timer__value" data-countdown-seconds>{% if countdown_is_preview %}16{% else %}00{% endif %}</span>
+                    <span class="countdown-timer__label">{{ block.settings.seconds_label | escape }}</span>
+                  </span>
+                </time>
+                <p class="countdown-timer__complete" data-countdown-complete hidden aria-live="polite">
+                  {{ block.settings.completion_message | escape }}
+                </p>
+              </countdown-timer>
+            {% endif %}
+
+          {% when 'button' %}
+            {% if block.settings.label != blank and block.settings.link != blank %}
+              <div class="countdown-timer__button-block" {{ block.shopify_attributes }}>
+                {% render 'cta', label: block.settings.label, url: block.settings.link, style: block.settings.style %}
+              </div>
+            {% endif %}
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+
+
+
+{% schema %}
+{
+  "name": "Countdown timer",
+  "tag": "section",
+  "class": "section-countdown-timer",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "mobile_alignment",
+      "label": "Mobile alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Column gap",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "page",
+          "label": "Page width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Spring Sale"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading size",
+          "options": [
+            {
+              "value": "h1",
+              "label": "XX-large"
+            },
+            {
+              "value": "h2",
+              "label": "X-large"
+            },
+            {
+              "value": "h3",
+              "label": "Large"
+            },
+            {
+              "value": "h4",
+              "label": "Medium"
+            },
+            {
+              "value": "h5",
+              "label": "Small"
+            },
+            {
+              "value": "h6",
+              "label": "X-small"
+            }
+          ],
+          "default": "h3"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "HTML Tag",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "text_alignment",
+          "id": "alignment",
+          "label": "Alignment",
+          "default": "left"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Get 15% off on all products – limited time only!</p>"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "label": "Text size",
+          "options": [
+            {
+              "value": "x-large",
+              "label": "X-large"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "x-small",
+              "label": "X-small"
+            }
+          ],
+          "default": "medium"
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "Countdown",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "end_at",
+          "label": "End date and time",
+          "info": "Use ISO 8601 format, for example 2027-12-31T23:59:59+07:00"
+        },
+        {
+          "type": "text",
+          "id": "days_label",
+          "label": "Days label",
+          "default": "Days"
+        },
+        {
+          "type": "text",
+          "id": "hours_label",
+          "label": "Hours label",
+          "default": "Hours"
+        },
+        {
+          "type": "text",
+          "id": "minutes_label",
+          "label": "Minutes label",
+          "default": "Minutes"
+        },
+        {
+          "type": "text",
+          "id": "seconds_label",
+          "label": "Seconds label",
+          "default": "Seconds"
+        },
+        {
+          "type": "text",
+          "id": "aria_label",
+          "label": "Accessibility label",
+          "default": "Spring Sale countdown"
+        },
+        {
+          "type": "select",
+          "id": "completion_behavior",
+          "label": "When countdown ends",
+          "options": [
+            {
+              "value": "message",
+              "label": "Show message"
+            },
+            {
+              "value": "hide",
+              "label": "Hide countdown"
+            }
+          ],
+          "default": "message"
+        },
+        {
+          "type": "text",
+          "id": "completion_message",
+          "label": "Completion message",
+          "default": "Spring Sale ended"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            },
+            {
+              "value": "tertiary",
+              "label": "Text link"
+            }
+          ],
+          "default": "primary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown timer",
+      "category": "Marketing",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "countdown"
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

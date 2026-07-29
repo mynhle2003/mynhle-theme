@@ -9,12 +9,1462 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {}
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "image_slide_EEpRHg": {
+          "type": "image_slide",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "image": "shopify://shop_images/slideshow3.jpg",
+            "mobile_image": "shopify://shop_images/slideshow_3_mb.jpg",
+            "show_collection_list": false,
+            "collection": "",
+            "content_width": 520,
+            "content_alignment": "left",
+            "content_position": "bottom-left",
+            "content_position_mobile": "bottom-left",
+            "heading": "Elegance That Lives With You",
+            "heading_size": "h1",
+            "heading_tag": "h2",
+            "description": "<p>Minimal, enduring pieces that become part of your everyday story.</p>",
+            "description_size": "medium",
+            "button_1_label": "Explore Jewelry",
+            "button_1_link": "",
+            "button_1_size": "medium",
+            "button_1_style": "primary",
+            "button_1_hover": "standard",
+            "button_2_label": "",
+            "button_2_link": "",
+            "button_2_size": "medium",
+            "button_2_style": "secondary",
+            "button_2_hover": "standard",
+            "overlay_color": "#000000",
+            "overlay_opacity": 15
+          }
+        },
+        "slide_elegant_jewelry": {
+          "type": "image_slide",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "image": "shopify://shop_images/hero1.webp",
+            "mobile_image": "shopify://shop_images/hero-mb1.webp",
+            "show_collection_list": false,
+            "collection": "",
+            "content_width": 720,
+            "content_alignment": "left",
+            "content_position": "bottom-left",
+            "content_position_mobile": "bottom-center",
+            "heading": "Elegant Jewelry Pieces",
+            "heading_size": "h1",
+            "heading_tag": "h1",
+            "description": "<p>Find the perfect gift to honor someone special this festive season.</p>",
+            "description_size": "small",
+            "button_1_label": "Shop all",
+            "button_1_link": "",
+            "button_1_size": "medium",
+            "button_1_style": "primary",
+            "button_1_hover": "standard",
+            "button_2_label": "",
+            "button_2_link": "",
+            "button_2_size": "medium",
+            "button_2_style": "secondary",
+            "button_2_hover": "standard",
+            "overlay_color": "#181818",
+            "overlay_opacity": 20
+          }
+        },
+        "slide_new_collection": {
+          "type": "image_slide",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "image": "shopify://shop_images/hero2.webp",
+            "mobile_image": "shopify://shop_images/hero-mb2.webp",
+            "show_collection_list": false,
+            "collection": "",
+            "content_width": 660,
+            "content_alignment": "left",
+            "content_position": "bottom-left",
+            "content_position_mobile": "bottom-left",
+            "heading": "Made for every moment",
+            "heading_size": "h1",
+            "heading_tag": "h2",
+            "description": "<p>Timeless forms, thoughtful details, and a finish made to be worn your way.</p>",
+            "description_size": "small",
+            "button_1_label": "Discover more",
+            "button_1_link": "",
+            "button_1_size": "medium",
+            "button_1_style": "primary",
+            "button_1_hover": "standard",
+            "button_2_label": "",
+            "button_2_link": "",
+            "button_2_size": "medium",
+            "button_2_style": "secondary",
+            "button_2_hover": "standard",
+            "overlay_color": "#181818",
+            "overlay_opacity": 10
+          }
+        }
+      },
+      "block_order": [
+        "image_slide_EEpRHg",
+        "slide_elegant_jewelry",
+        "slide_new_collection"
+      ],
+      "settings": {
+        "slideshow_style": "single",
+        "height_desktop": "full",
+        "height_mobile": "large",
+        "autoplay": true,
+        "autoplay_delay": 8,
+        "enable_image_zoom": true,
+        "slide_gap": 0,
+        "arrow_color": "#000000",
+        "arrow_background": "#ffffff",
+        "progress_color": "#ffffff",
+        "progress_track_color": "#ffffff",
+        "section_width": "full",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "scrolling_text": {
+      "type": "scrolling-text",
+      "blocks": {
+        "sustainable": {
+          "type": "text_item",
+          "settings": {
+            "text": "Sustainable manufacturing",
+            "link": ""
+          }
+        },
+        "solid_gold": {
+          "type": "text_item",
+          "settings": {
+            "text": "Always 14k solid gold",
+            "link": ""
+          }
+        },
+        "recycled": {
+          "type": "text_item",
+          "settings": {
+            "text": "Recycled gold and silver",
+            "link": ""
+          }
+        },
+        "love": {
+          "type": "text_item",
+          "settings": {
+            "text": "Made with love",
+            "link": ""
+          }
+        },
+        "tarnish_free": {
+          "type": "text_item",
+          "settings": {
+            "text": "Tarnish-free",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "sustainable",
+        "solid_gold",
+        "recycled",
+        "love",
+        "tarnish_free"
+      ],
+      "settings": {
+        "behavior": "marquee",
+        "direction": "left",
+        "pause_on_hover": true,
+        "speed": 35,
+        "item_gap": 24,
+        "font_role": "heading",
+        "font_size": 16,
+        "font_size_mobile": 16,
+        "separator_icon": "shopify://shop_images/omniselle-icon-quality.png",
+        "icon_size": "medium",
+        "height_desktop": 64,
+        "height_mobile": 48,
+        "section_width": "full",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "gift_jovie": {
+      "type": "gift-jovie",
+      "blocks": {
+        "mother_birthday_birthstone": {
+          "type": "gift_path",
+          "settings": {
+            "path_label": "Mother · Birthday · Birthstone",
+            "recipient": "mother",
+            "occasion": "birthday",
+            "personal_touch": "birthstone",
+            "result_collection": "best-sellers",
+            "result_products": [
+              "birthstone-charm",
+              "sia-birthstone-bracelet",
+              "september-birthstone-chain-bracelet"
+            ],
+            "primary_label": "Explore this gift edit",
+            "primary_link": "",
+            "heading": "A piece made for Mum.",
+            "copy": "<p>Chosen for its quiet symbolism and made to become part of her everyday ritual.</p>",
+            "featured_badge": "Made for birthdays",
+            "show_personalization": false,
+            "personalization_label": "Make it personal",
+            "personalization_link": ""
+          }
+        },
+        "partner_anniversary_engraving": {
+          "type": "gift_path",
+          "settings": {
+            "path_label": "Partner · Anniversary · Engraving",
+            "recipient": "partner",
+            "occasion": "anniversary",
+            "personal_touch": "engraving",
+            "result_collection": "wedding-1",
+            "result_products": [
+              "charlotte-step-cut-ring",
+              "round-lab-grown-sapphire-necklace",
+              "pearl-oversized-studs"
+            ],
+            "primary_label": "Explore this gift edit",
+            "primary_link": "",
+            "heading": "A keepsake for your shared story.",
+            "copy": "<p>A considered piece for marking the moments, words, and promises only the two of you share.</p>",
+            "featured_badge": "Made to remember",
+            "show_personalization": true,
+            "personalization_label": "Make it personal",
+            "personalization_link": ""
+          }
+        },
+        "friend_new_beginning_set": {
+          "type": "gift_path",
+          "settings": {
+            "path_label": "Friend · New beginning · Matching set",
+            "recipient": "friend",
+            "occasion": "new-beginning",
+            "personal_touch": "matching-set",
+            "result_collection": "puzzle-collection",
+            "result_products": [
+              "pave-puzzle-stacking-ring",
+              "puzzle-sliding-charm-18k-gold-vermeil",
+              "puzzle-stacking-ring-sterling-silver"
+            ],
+            "primary_label": "Explore this gift edit",
+            "primary_link": "",
+            "heading": "A new chapter, made to layer.",
+            "copy": "<p>A bright reminder of everything ahead, selected to wear alone or build into a story.</p>",
+            "featured_badge": "For new beginnings",
+            "show_personalization": false,
+            "personalization_label": "Make it personal",
+            "personalization_link": ""
+          }
+        },
+        "myself_just_because_gold": {
+          "type": "gift_path",
+          "settings": {
+            "path_label": "Myself · Just because · Timeless gold",
+            "recipient": "myself",
+            "occasion": "just-because",
+            "personal_touch": "timeless-gold",
+            "result_collection": "dome-collection",
+            "result_products": [
+              "dome-cuff-bracelet",
+              "dome-huggies",
+              "organic-dome-curve-gemstone-necklace"
+            ],
+            "primary_label": "Explore this gift edit",
+            "primary_link": "",
+            "heading": "A piece to keep close.",
+            "copy": "<p>Timeless gold, chosen for no reason other than it feels unmistakably yours.</p>",
+            "featured_badge": "A gift to yourself",
+            "show_personalization": false,
+            "personalization_label": "Make it personal",
+            "personalization_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "mother_birthday_birthstone",
+        "partner_anniversary_engraving",
+        "friend_new_beginning_set",
+        "myself_just_because_gold"
+      ],
+      "settings": {
+        "eyebrow": "A more meaningful way to shop",
+        "heading": "Begin with their story.",
+        "intro": "<p>Three thoughtful choices become a personal jewelry edit—made for the person, the moment, and the meaning behind it.</p>",
+        "concierge_label": "Gift concierge",
+        "question_recipient": "Who is it for?",
+        "recipient_partner": "Partner",
+        "recipient_mother": "Mother",
+        "recipient_friend": "Friend",
+        "recipient_myself": "Myself",
+        "question_occasion": "What are you celebrating?",
+        "occasion_birthday": "Birthday",
+        "occasion_anniversary": "Anniversary",
+        "occasion_new_beginning": "New beginning",
+        "occasion_just_because": "Just because",
+        "question_personal_touch": "What makes it personal?",
+        "personal_touch_birthstone": "Birthstone",
+        "personal_touch_engraving": "Engraving",
+        "personal_touch_timeless_gold": "Timeless gold",
+        "personal_touch_matching_set": "Matching set",
+        "fallback_collection": "best-sellers",
+        "fallback_products": [
+          "bold-pearl-drop-earring",
+          "charlotte-step-cut-ring",
+          "drop-shot-tennis-earrings"
+        ],
+        "fallback_heading": "A {occasion} piece, chosen with {personal_touch} in mind.",
+        "fallback_copy": "<p>A considered edit for &lcub;recipient&rcub;, selected to make the moment feel personal.</p>",
+        "fallback_badge": "Your curated gift edit",
+        "fallback_primary_label": "Explore this gift edit",
+        "fallback_primary_link": "",
+        "products_to_show": 3,
+        "product_columns": "3",
+        "section_width": "full",
+        "layout_ratio": "finder",
+        "choice_style": "outline",
+        "show_progress": true,
+        "color_scheme": "scheme-2",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "blocks": {
+        "new_in": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "New arrivals",
+            "source": "collection",
+            "collection": "new-arrivals"
+          }
+        },
+        "necklaces": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "Best Sellers",
+            "source": "collection",
+            "collection": "best-sellers"
+          }
+        },
+        "bracelets": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "All Personalized",
+            "source": "collection",
+            "collection": "all-personalized"
+          }
+        }
+      },
+      "block_order": [
+        "new_in",
+        "necklaces",
+        "bracelets"
+      ],
+      "settings": {
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "section_width": "full",
+        "product_gap": 12,
+        "padding_top": 96,
+        "padding_bottom": 48,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "collection_list": {
+      "type": "collection-list",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Shop By Category",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "center"
+          }
+        },
+        "necklace": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "necklaces",
+            "title": "Necklaces",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 20
+          }
+        },
+        "earrings": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "bracelets",
+            "title": "Bracelets",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 20
+          }
+        },
+        "bracelet": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "rings",
+            "title": "Rings",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "necklace",
+        "earrings",
+        "bracelet"
+      ],
+      "settings": {
+        "layout": "grid",
+        "section_width": "full",
+        "column_gap": 12,
+        "header_gap": 48,
+        "layout_desktop": "slider",
+        "layout_mobile": "slider",
+        "show_pagination": true,
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "image_ratio": "portrait",
+        "card_alignment": "left",
+        "card_gap": 20,
+        "card_heading_size": "h3",
+        "card_heading_tag": "h3",
+        "height_desktop": "medium",
+        "height_mobile": "medium",
+        "padding_top": 48,
+        "padding_bottom": 96,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "shop_the_look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "media": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/lookbook.webp",
+            "focal_point": "center center"
+          }
+        },
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Shop the look"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Statement Stacks",
+            "heading_size": "h3",
+            "heading_tag": "h2",
+            "alignment": "center"
+          }
+        },
+        "product_one": {
+          "type": "product_hotspot",
+          "settings": {
+            "product": "pave-puzzle-stacking-ring",
+            "horizontal_position": 52,
+            "vertical_position": 38
+          }
+        },
+        "product_two": {
+          "type": "product_hotspot",
+          "settings": {
+            "product": "dome-cuff-bracelet",
+            "horizontal_position": 67,
+            "vertical_position": 85
+          }
+        },
+        "product_three": {
+          "type": "product_hotspot",
+          "settings": {
+            "product": "floating-lab-grown-sapphire-necklace",
+            "horizontal_position": 49,
+            "vertical_position": 76
+          }
+        }
+      },
+      "block_order": [
+        "media",
+        "eyebrow",
+        "heading",
+        "product_one",
+        "product_two",
+        "product_three"
+      ],
+      "settings": {
+        "media_position": "left",
+        "product_image_size": 320,
+        "content_padding": 48,
+        "height_desktop": 720,
+        "height_tablet": 560,
+        "height_mobile": 440,
+        "color_scheme": "scheme-4"
+      }
+    },
+    "featured_collection_birthstones": {
+      "type": "featured-collection",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Semi-Precious Birthstones",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "left"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The ultimate sentimental souvenir, made from 14k gold and semi-precious stones.</p>",
+            "text_size": "medium"
+          }
+        },
+        "promotion": {
+          "type": "promotion",
+          "settings": {
+            "image": "shopify://shop_images/promotion1.webp",
+            "heading": "For Effortless Glow",
+            "text": "<p>Radiant, versatile designs for everyday moments.</p>",
+            "button_label": "Shop now",
+            "link": "",
+            "position": "before",
+            "media_ratio": "portrait",
+            "focal_point": "center",
+            "overlay_opacity": 40
+          }
+        },
+        "necklaces": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "Necklaces",
+            "source": "collection",
+            "collection": "new-arrivals"
+          }
+        },
+        "rings": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "Earrings",
+            "source": "collection",
+            "collection": "earrings"
+          }
+        },
+        "earrings": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "Bracelets",
+            "source": "collection",
+            "collection": "bracelets"
+          }
+        },
+        "collection_tab_YJRPE6": {
+          "type": "collection_tab",
+          "settings": {
+            "label": "Rings",
+            "source": "collection",
+            "collection": "rings"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "promotion",
+        "necklaces",
+        "rings",
+        "earrings",
+        "collection_tab_YJRPE6"
+      ],
+      "settings": {
+        "products_to_show": 6,
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "section_width": "full",
+        "product_gap": 12,
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "collection_showcase": {
+      "type": "collection-showcase",
+      "blocks": {
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "DREAM COME TRUE — AW ‘26 COLLECTION"
+          }
+        },
+        "lucy_williams": {
+          "type": "collection_link",
+          "settings": {
+            "collection": "puzzle-collection",
+            "image_alt": "",
+            "focal_point": "center center",
+            "title": "Golden Edit",
+            "count": "",
+            "link": ""
+          }
+        },
+        "casablanca_edit": {
+          "type": "collection_link",
+          "settings": {
+            "collection": "dome-collection",
+            "image_alt": "",
+            "focal_point": "center center",
+            "title": "Modern Muse",
+            "count": "",
+            "link": ""
+          }
+        },
+        "charms_sets": {
+          "type": "collection_link",
+          "settings": {
+            "collection": "all-personalized",
+            "image_alt": "",
+            "focal_point": "center center",
+            "title": "Personal Touch",
+            "count": "",
+            "link": ""
+          }
+        },
+        "pearls_gemstones": {
+          "type": "collection_link",
+          "settings": {
+            "collection": "wedding-1",
+            "image_alt": "",
+            "focal_point": "center center",
+            "title": "Bridal Edit",
+            "count": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "lucy_williams",
+        "casablanca_edit",
+        "charms_sets",
+        "pearls_gemstones"
+      ],
+      "settings": {
+        "section_width": "full",
+        "media_position_desktop": "after",
+        "media_position_mobile": "after",
+        "height_desktop": 732,
+        "height_tablet": 560,
+        "height_mobile": 520,
+        "media_display": "fill",
+        "link_font": "heading",
+        "link_size": "medium",
+        "content_color_scheme": "scheme-3",
+        "media_color_scheme": "scheme-2"
+      }
+    },
+    "image_with_text": {
+      "type": "image-with-text",
+      "blocks": {
+        "media_base": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/iwt1.webp",
+            "asset_image": "",
+            "alt": "",
+            "desktop_image_ratio": "portrait",
+            "mobile_image_ratio": "portrait",
+            "focal_point": "center center"
+          }
+        },
+        "media_foreground": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/iwt2.webp",
+            "asset_image": "",
+            "alt": "",
+            "desktop_image_ratio": "square",
+            "mobile_image_ratio": "square",
+            "focal_point": "center center"
+          }
+        },
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Our mission"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "More Than Beauty, A Philosophy",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "left"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We use recycled materials selected for their beauty and durability, creating jewellery designed to be worn every day.</p>",
+            "text_size": "medium"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Read more",
+            "link": "",
+            "style": "tertiary"
+          }
+        }
+      },
+      "block_order": [
+        "media_base",
+        "media_foreground",
+        "eyebrow",
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "media_position": "left",
+        "content_alignment": "left",
+        "section_width": "page",
+        "column_gap": 40,
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "countdown_timer": {
+      "type": "countdown-timer",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Spring Sale",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "left"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get 15% off on all products – limited time only!</p>",
+            "text_size": "medium"
+          }
+        },
+        "countdown": {
+          "type": "countdown",
+          "settings": {
+            "end_at": "2026-08-31T23:59:59+07:00",
+            "days_label": "Days",
+            "hours_label": "Hours",
+            "minutes_label": "Minutes",
+            "seconds_label": "Seconds",
+            "aria_label": "Spring Sale countdown",
+            "completion_behavior": "message",
+            "completion_message": "Spring Sale ended"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Shop now",
+            "link": "shopify://collections",
+            "style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "countdown",
+        "button"
+      ],
+      "settings": {
+        "mobile_alignment": "center",
+        "column_gap": 64,
+        "section_width": "full",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "collection_list_promotions_secondary": {
+      "type": "collection-list",
+      "blocks": {
+        "arrow_drop_earrings": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "earrings",
+            "title": "Arrow Drop Earrings",
+            "show_product_count": true,
+            "eyebrow": "Sale up to 20%",
+            "button_label": "Shop sale",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": false,
+            "color_scheme": "",
+            "overlay_opacity": 0
+          }
+        },
+        "lighting_ridge_opals": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "rings",
+            "title": "Lighting Ridge Opals",
+            "show_product_count": true,
+            "eyebrow": "New collection 2026",
+            "button_label": "Shop now",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": false,
+            "color_scheme": "",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "arrow_drop_earrings",
+        "lighting_ridge_opals"
+      ],
+      "settings": {
+        "layout": "split-promotions",
+        "section_width": "full",
+        "column_gap": 0,
+        "header_gap": 0,
+        "layout_desktop": "slider",
+        "layout_mobile": "slider",
+        "show_pagination": true,
+        "columns_desktop": 2,
+        "columns_mobile": "2",
+        "image_ratio": "landscape",
+        "card_alignment": "center",
+        "card_gap": 16,
+        "card_heading_size": "h3",
+        "card_heading_tag": "h3",
+        "height_desktop": "medium",
+        "height_mobile": "medium",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "featured_product": {
+      "type": "featured-product",
+      "blocks": {
+        "gallery": {
+          "type": "_product-media-gallery",
+          "settings": {
+            "desktop_layout": "carousel",
+            "image_zoom": "open_lightbox",
+            "grid_columns": "2",
+            "grid_layout": "editorial",
+            "carousel_thumbnails": "left",
+            "gap": 12,
+            "media_ratio": "portrait",
+            "mobile_media_ratio": "portrait",
+            "media_fit": "cover",
+            "show_mobile_pagination": true,
+            "show_mobile_thumbnails": true,
+            "thumbnail_size": 64,
+            "thumbnail_gap": 8
+          },
+          "blocks": {}
+        },
+        "details": {
+          "type": "_product-details",
+          "settings": {
+            "enable_sticky": true,
+            "desktop_top_offset": 24
+          },
+          "blocks": {
+            "title": {
+              "type": "product-title",
+              "settings": {
+                "heading_size": "h2",
+                "html_tag": "h2"
+              },
+              "blocks": {}
+            },
+            "price": {
+              "type": "product-price",
+              "settings": {
+                "price_size": "medium",
+                "show_discount_percentage": false
+              },
+              "blocks": {}
+            },
+            "rating": {
+              "type": "product-rating",
+              "settings": {
+                "show_when_empty": false,
+                "empty_label": "No reviews yet"
+              },
+              "blocks": {}
+            },
+            "description": {
+              "type": "product-metafield",
+              "settings": {
+                "namespace": "custom",
+                "key": "summary",
+                "style": "full"
+              },
+              "blocks": {}
+            },
+            "options": {
+              "type": "product-option-picker",
+              "settings": {
+                "show_variant_labels": true,
+                "picker_type": "button",
+                "enable_color_swatches": true,
+                "swatch_type": "color",
+                "swatch_corner_radius": "pill",
+                "enable_size_chart": false,
+                "size_guide": "Size guide",
+                "size_chart": "Size chart",
+                "size_chart_page": ""
+              },
+              "blocks": {}
+            },
+            "inventory": {
+              "type": "product-inventory",
+              "settings": {},
+              "blocks": {}
+            },
+            "buttons": {
+              "type": "product-buy-buttons",
+              "settings": {
+                "button_layout": "inline",
+                "show_quantity": true,
+                "show_dynamic_checkout": true
+              },
+              "blocks": {}
+            },
+            "benefits": {
+              "type": "product-usp-list",
+              "settings": {
+                "columns_desktop": "4",
+                "columns_mobile": "2",
+                "text_size": "small",
+                "icon_size": "small"
+              },
+              "blocks": {
+                "benefit_1": {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "truck",
+                    "text": "<p>Free Shipping $49+</p>",
+                    "page": "",
+                    "show_page_popup": false
+                  },
+                  "blocks": {}
+                },
+                "benefit_2": {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "return",
+                    "text": "<p>Free Returns</p>",
+                    "page": "",
+                    "show_page_popup": false
+                  },
+                  "blocks": {}
+                },
+                "benefit_3": {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "shield",
+                    "text": "<p>Lifetime Warranty</p>",
+                    "page": "",
+                    "show_page_popup": false
+                  },
+                  "blocks": {}
+                },
+                "benefit_4": {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "sparkles",
+                    "text": "<p>Sustainably Made</p>",
+                    "page": "",
+                    "show_page_popup": false
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "benefit_1",
+                "benefit_2",
+                "benefit_3",
+                "benefit_4"
+              ]
+            },
+            "accordion_group": {
+              "type": "product-accordion-group",
+              "settings": {
+                "icon": "plus"
+              },
+              "blocks": {
+                "description_accordion": {
+                  "type": "product-accordion",
+                  "settings": {
+                    "heading": "Description",
+                    "heading_size": "h5",
+                    "html_tag": "h3",
+                    "content_source": "description",
+                    "metafield_namespace": "custom",
+                    "metafield_key": "summary",
+                    "content": "",
+                    "show_divider": true,
+                    "open_by_default": false,
+                    "show_view_more": true,
+                    "content_max_height": 240
+                  },
+                  "blocks": {}
+                },
+                "care_accordion": {
+                  "type": "product-accordion",
+                  "settings": {
+                    "heading": "Care guide",
+                    "heading_size": "h5",
+                    "html_tag": "h3",
+                    "content_source": "manual",
+                    "metafield_namespace": "custom",
+                    "metafield_key": "summary",
+                    "content": "<p>Store each piece separately, avoid contact with water and chemicals, and gently wipe it with a soft dry cloth after wear.</p>",
+                    "show_divider": true,
+                    "open_by_default": false,
+                    "show_view_more": true,
+                    "content_max_height": 240
+                  },
+                  "blocks": {}
+                },
+                "shipping_accordion": {
+                  "type": "product-accordion",
+                  "settings": {
+                    "heading": "Shipping & returns",
+                    "heading_size": "h5",
+                    "html_tag": "h3",
+                    "content_source": "manual",
+                    "metafield_namespace": "custom",
+                    "metafield_key": "summary",
+                    "content": "<p>Available delivery methods and estimated times are shown at checkout. Eligible unworn items may be returned in their original condition and packaging.</p>",
+                    "show_divider": true,
+                    "open_by_default": false,
+                    "show_view_more": true,
+                    "content_max_height": 240
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "description_accordion",
+                "care_accordion",
+                "shipping_accordion"
+              ]
+            }
+          },
+          "block_order": [
+            "title",
+            "price",
+            "rating",
+            "description",
+            "options",
+            "inventory",
+            "buttons",
+            "benefits",
+            "accordion_group"
+          ]
+        }
+      },
+      "block_order": [
+        "gallery",
+        "details"
+      ],
+      "settings": {
+        "product": "floating-lab-grown-sapphire-necklace",
+        "section_width": "page",
+        "desktop_gap": 64,
+        "media_width": 58,
+        "mobile_gap": 16,
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 48
+      }
+    },
+    "image_comparison": {
+      "type": "image-comparison",
+      "blocks": {
+        "before": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Image_before_8601deed-d53d-48df-8f4b-b70d58be62f8.jpg",
+            "image_alt": "",
+            "subheading": "EVERYDAY",
+            "heading": "Beautiful in Simplicity",
+            "button_label": "",
+            "button_link": "",
+            "content_position": "end",
+            "text_color": "#ffffff"
+          }
+        },
+        "after": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Image_after_e6e05810-7783-428c-9c47-3a53de0ad2d1.jpg",
+            "image_alt": "",
+            "subheading": "ELEVATED",
+            "heading": "Refined by Every Detail",
+            "button_label": "",
+            "button_link": "",
+            "content_position": "end",
+            "text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "before",
+        "after"
+      ],
+      "settings": {
+        "layout": "horizontal",
+        "desktop_height": "medium",
+        "layout_gap": 44,
+        "mobile_height": "medium",
+        "heading": "The Making of Timeless Beauty",
+        "heading_size": "h2",
+        "content_alignment": "center",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Discover the precision behind every handcrafted piece.v</p>",
+        "button_label": "",
+        "button_link": "",
+        "heading_gap": 16,
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 96
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "founder_quote": {
+          "type": "testimonial",
+          "settings": {
+            "icon_asset": "",
+            "icon_size": "small",
+            "quote": "When designing this collection, we wanted to strike a balance between bold silhouettes and timeless proportions. The result is a series of rings that feel effortless, yet striking",
+            "quote_size": "h3",
+            "author": "Ruby",
+            "role": "Founder of JOVIE",
+            "attribution_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "founder_quote"
+      ],
+      "settings": {
+        "layout_desktop": "slider",
+        "layout_mobile": "slider",
+        "show_pagination": false,
+        "pagination_bottom_spacing_mobile": 32,
+        "columns_desktop": 1,
+        "columns_mobile": "1",
+        "section_width": "custom",
+        "container_width": 980,
+        "content_gap": 24,
+        "column_gap": 28,
+        "row_gap": 40,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "color_scheme": "scheme-4"
+      }
+    },
+    "blog_posts": {
+      "type": "blog-posts",
+      "blocks": {
+        "header": {
+          "type": "header",
+          "settings": {
+            "heading": "Enjoy Our Articles",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "text": "<p>Discover the latest updates, insights, and inspirations.</p>",
+            "text_size": "medium",
+            "link_label": "View all",
+            "link": ""
+          }
+        },
+        "article_one": {
+          "type": "article",
+          "settings": {
+            "article": "news/how-to-choose-timeless-jewelry-pieces",
+            "tag": "",
+            "title": "",
+            "excerpt": "",
+            "link": "",
+            "tag_visibility": "inherit",
+            "date_visibility": "inherit",
+            "author_visibility": "inherit",
+            "excerpt_visibility": "show",
+            "excerpt_words": 0,
+            "title_size": "h4",
+            "heading_tag": "h3",
+            "excerpt_size": "small",
+            "content_alignment": "left",
+            "vertical_alignment": "center",
+            "content_width": 736,
+            "show_image": true,
+            "image_alt": "Jewelry styling inspiration",
+            "media_ratio": "inherit",
+            "image_position": "center center",
+            "media_position": "right",
+            "mobile_media_position": "top",
+            "media_width": 40,
+            "link_label": "Read more",
+            "link_style": "text",
+            "open_in_new_tab": false
+          }
+        },
+        "article_two": {
+          "type": "article",
+          "settings": {
+            "article": "news/how-to-style-jewelry-for-your-summer-outfits",
+            "tag": "",
+            "title": "",
+            "excerpt": "",
+            "link": "",
+            "tag_visibility": "inherit",
+            "date_visibility": "inherit",
+            "author_visibility": "inherit",
+            "excerpt_visibility": "show",
+            "excerpt_words": 0,
+            "title_size": "h4",
+            "heading_tag": "h3",
+            "excerpt_size": "small",
+            "content_alignment": "left",
+            "vertical_alignment": "center",
+            "content_width": 736,
+            "show_image": true,
+            "image_alt": "The art of jewelry making",
+            "media_ratio": "inherit",
+            "image_position": "center center",
+            "media_position": "right",
+            "mobile_media_position": "top",
+            "media_width": 40,
+            "link_label": "Read more",
+            "link_style": "text",
+            "open_in_new_tab": false
+          }
+        },
+        "article_three": {
+          "type": "article",
+          "settings": {
+            "article": "news/how-to-choose-the-perfect-engagement-ring",
+            "tag": "",
+            "title": "",
+            "excerpt": "",
+            "link": "",
+            "tag_visibility": "inherit",
+            "date_visibility": "inherit",
+            "author_visibility": "inherit",
+            "excerpt_visibility": "show",
+            "excerpt_words": 0,
+            "title_size": "h4",
+            "heading_tag": "h3",
+            "excerpt_size": "small",
+            "content_alignment": "left",
+            "vertical_alignment": "center",
+            "content_width": 736,
+            "show_image": true,
+            "image_alt": "Jewelry for every occasion",
+            "media_ratio": "inherit",
+            "image_position": "center center",
+            "media_position": "right",
+            "mobile_media_position": "top",
+            "media_width": 40,
+            "link_label": "Read more",
+            "link_style": "text",
+            "open_in_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "header",
+        "article_one",
+        "article_two",
+        "article_three"
+      ],
+      "settings": {
+        "media_ratio": "landscape",
+        "show_tags": true,
+        "show_date": true,
+        "show_author": true,
+        "excerpt_words": 28,
+        "card_gap": 16,
+        "section_width": "full",
+        "padding_top": 96,
+        "padding_bottom": 48,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "gallery": {
+      "type": "gallery",
+      "blocks": {
+        "header": {
+          "type": "header",
+          "settings": {
+            "heading": "Shop The Latest From Instagram",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "text": "<p></p>",
+            "text_size": "medium",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "image_one": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gall1.webp",
+            "image_alt": "Gold ring stack",
+            "link": ""
+          }
+        },
+        "image_two": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gall2.webp",
+            "image_alt": "Diamond necklace",
+            "link": ""
+          }
+        },
+        "image_three": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gall3.webp",
+            "image_alt": "Statement earrings",
+            "link": ""
+          }
+        },
+        "image_four": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gall4.webp",
+            "image_alt": "Gold rings",
+            "link": ""
+          }
+        },
+        "image_five": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gall5.webp",
+            "image_alt": "Charm bracelet",
+            "link": ""
+          }
+        },
+        "image_six": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gall6.webp",
+            "image_alt": "Tennis bracelet",
+            "link": ""
+          }
+        },
+        "image_seven": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gall7.avif",
+            "image_alt": "Jewelry set",
+            "link": ""
+          }
+        },
+        "image_eight": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gall8.webp",
+            "image_alt": "Pearl earring",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "header",
+        "image_one",
+        "image_two",
+        "image_three",
+        "image_four",
+        "image_five",
+        "image_six",
+        "image_seven",
+        "image_eight"
+      ],
+      "settings": {
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "section_width": "full",
+        "content_gap": 40,
+        "grid_gap": 8,
+        "padding_top": 48,
+        "padding_bottom": 96,
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
-    "main"
+    "slideshow",
+    "scrolling_text",
+    "gift_jovie",
+    "featured_collection",
+    "collection_list",
+    "shop_the_look",
+    "featured_collection_birthstones",
+    "collection_showcase",
+    "image_with_text",
+    "countdown_timer",
+    "collection_list_promotions_secondary",
+    "featured_product",
+    "image_comparison",
+    "testimonials",
+    "blog_posts",
+    "gallery"
   ]
 }

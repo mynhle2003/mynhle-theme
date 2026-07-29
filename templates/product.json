@@ -10,11 +10,575 @@
 {
   "sections": {
     "main": {
-      "type": "product",
-      "settings": {}
+      "type": "product-main",
+      "blocks": {
+        "breadcrumbs": {
+          "type": "product-breadcrumbs",
+          "settings": {},
+          "blocks": {}
+        },
+        "gallery": {
+          "type": "_product-media-gallery",
+          "settings": {
+            "desktop_layout": "grid",
+            "image_zoom": "open_lightbox",
+            "grid_columns": "2",
+            "grid_layout": "uniform",
+            "carousel_thumbnails": "left",
+            "gap": 12,
+            "media_ratio": "portrait",
+            "mobile_media_ratio": "portrait",
+            "media_fit": "cover",
+            "show_mobile_pagination": true,
+            "show_mobile_thumbnails": true,
+            "thumbnail_size": 64,
+            "thumbnail_gap": 8
+          },
+          "blocks": {}
+        },
+        "details": {
+          "type": "_product-details",
+          "settings": {
+            "enable_sticky": true,
+            "desktop_top_offset": 24
+          },
+          "blocks": {
+            "title": {
+              "type": "product-title",
+              "settings": {
+                "heading_size": "h2",
+                "html_tag": "h1"
+              },
+              "blocks": {}
+            },
+            "price": {
+              "type": "product-price",
+              "settings": {
+                "price_size": "medium",
+                "show_discount_percentage": false
+              },
+              "blocks": {}
+            },
+            "rating": {
+              "type": "product-rating",
+              "settings": {
+                "show_when_empty": false,
+                "empty_label": "No reviews yet"
+              },
+              "blocks": {}
+            },
+            "description": {
+              "type": "product-metafield",
+              "settings": {
+                "namespace": "custom",
+                "key": "summary",
+                "style": "full"
+              },
+              "blocks": {}
+            },
+            "options": {
+              "type": "product-option-picker",
+              "settings": {
+                "show_variant_labels": true,
+                "picker_type": "button",
+                "enable_color_swatches": true,
+                "swatch_type": "color",
+                "swatch_corner_radius": "pill",
+                "enable_size_chart": false,
+                "size_guide": "Size guide",
+                "size_chart": "Size chart",
+                "size_chart_page": ""
+              },
+              "blocks": {}
+            },
+            "inventory": {
+              "type": "product-inventory",
+              "settings": {},
+              "blocks": {}
+            },
+            "buttons": {
+              "type": "product-buy-buttons",
+              "settings": {
+                "button_layout": "inline",
+                "show_quantity": true,
+                "show_dynamic_checkout": true
+              },
+              "blocks": {}
+            },
+            "benefits": {
+              "type": "product-usp-list",
+              "settings": {
+                "columns_desktop": "4",
+                "columns_mobile": "2",
+                "text_size": "small",
+                "icon_size": "small"
+              },
+              "blocks": {
+                "benefit_1": {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "truck",
+                    "text": "<p>Free Shipping $49+</p>",
+                    "page": "",
+                    "show_page_popup": false
+                  },
+                  "blocks": {}
+                },
+                "benefit_2": {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "return",
+                    "text": "<p>Free Returns</p>",
+                    "page": "",
+                    "show_page_popup": false
+                  },
+                  "blocks": {}
+                },
+                "benefit_3": {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "shield",
+                    "text": "<p>Lifetime Warranty</p>",
+                    "page": "",
+                    "show_page_popup": false
+                  },
+                  "blocks": {}
+                },
+                "benefit_4": {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "sparkles",
+                    "text": "<p>Sustainably Made</p>",
+                    "page": "",
+                    "show_page_popup": false
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "benefit_1",
+                "benefit_2",
+                "benefit_3",
+                "benefit_4"
+              ]
+            },
+            "accordion_group": {
+              "type": "product-accordion-group",
+              "settings": {
+                "icon": "plus"
+              },
+              "blocks": {
+                "description_accordion": {
+                  "type": "product-accordion",
+                  "settings": {
+                    "heading": "Description",
+                    "heading_size": "h5",
+                    "html_tag": "h3",
+                    "content_source": "description",
+                    "metafield_namespace": "custom",
+                    "metafield_key": "summary",
+                    "content": "",
+                    "show_divider": true,
+                    "open_by_default": false,
+                    "show_view_more": true,
+                    "content_max_height": 240
+                  },
+                  "blocks": {}
+                },
+                "care_accordion": {
+                  "type": "product-accordion",
+                  "settings": {
+                    "heading": "Care guide",
+                    "heading_size": "h5",
+                    "html_tag": "h3",
+                    "content_source": "manual",
+                    "metafield_namespace": "custom",
+                    "metafield_key": "summary",
+                    "content": "<p>To keep your jewellery looking its best:</p><ul><li>Store each piece separately in a soft pouch or lined jewellery box.</li><li>Avoid contact with water, perfume, lotions and household chemicals.</li><li>Remove before showering, swimming, exercising or sleeping.</li><li>After wear, gently wipe with a clean, soft, dry cloth.</li></ul>",
+                    "show_divider": true,
+                    "open_by_default": false,
+                    "show_view_more": true,
+                    "content_max_height": 240
+                  },
+                  "blocks": {}
+                },
+                "shipping_accordion": {
+                  "type": "product-accordion",
+                  "settings": {
+                    "heading": "Shipping & returns",
+                    "heading_size": "h5",
+                    "html_tag": "h3",
+                    "content_source": "manual",
+                    "metafield_namespace": "custom",
+                    "metafield_key": "summary",
+                    "content": "<p>Orders are carefully packed and dispatched as quickly as possible. Available delivery methods and estimated times are shown at checkout.</p><p>If you change your mind, eligible unworn items may be returned in their original condition and packaging. Personalized, engraved and final-sale pieces may be excluded. Review the store’s Shipping &amp; Returns policy for full terms.</p>",
+                    "show_divider": true,
+                    "open_by_default": false,
+                    "show_view_more": true,
+                    "content_max_height": 240
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "description_accordion",
+                "care_accordion",
+                "shipping_accordion"
+              ]
+            },
+            "recommendations": {
+              "type": "product-recommendations",
+              "settings": {
+                "heading": "Complete the set",
+                "heading_size": "h5",
+                "html_tag": "h2",
+                "source": "complementary",
+                "limit": 4
+              },
+              "blocks": {}
+            },
+            "pickup": {
+              "type": "product-pickup-availability",
+              "settings": {},
+              "blocks": {}
+            },
+            "payment": {
+              "type": "product-payment",
+              "settings": {
+                "heading": "Pay With",
+                "heading_size": "h5",
+                "html_tag": "h2",
+                "text_size": "small",
+                "note": "Your transaction is protected with advanced security measures to keep your information confidential."
+              },
+              "blocks": {}
+            },
+            "share": {
+              "type": "product-share",
+              "settings": {
+                "label": "Share"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "title",
+            "price",
+            "rating",
+            "description",
+            "options",
+            "inventory",
+            "buttons",
+            "benefits",
+            "accordion_group",
+            "recommendations",
+            "pickup",
+            "payment",
+            "share"
+          ]
+        },
+        "sticky_cart": {
+          "type": "product-sticky-add-to-cart",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "breadcrumbs",
+        "gallery",
+        "details",
+        "sticky_cart"
+      ],
+      "settings": {
+        "desktop_gap": 64,
+        "media_width": 58,
+        "mobile_gap": 16,
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    },
+    "image-with-text-01": {
+      "type": "image-with-text",
+      "blocks": {
+        "media": {
+          "type": "media",
+          "settings": {
+            "asset_image": "",
+            "alt": "",
+            "desktop_image_ratio": "landscape",
+            "mobile_image_ratio": "portrait",
+            "focal_point": "center center"
+          }
+        },
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "INVEST NOW, WEAR FOREVER"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "9K Gold For Lasting Elegance",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "left"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Crafted with precision and timeless beauty, each piece shines with exceptional detail and enduring quality. Crafted in premium 9K gold with timeless shine.</p><p>Whether you're reimagining a treasured piece or creating something entirely new, our bespoke service brings your story to every detail — shaped by your vision and guided by our expertise, from gemstone selection to design refinement.</p>",
+            "text_size": "medium"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Discover more",
+            "link": "/collections/all",
+            "style": "tertiary"
+          }
+        }
+      },
+      "block_order": [
+        "media",
+        "eyebrow",
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "media_position": "right",
+        "content_alignment": "left",
+        "section_width": "page",
+        "column_gap": 40,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "featured-collection-14": {
+      "type": "product-featured-collection",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "You May Also Like",
+            "heading_size": "h2",
+            "heading_tag": "h2"
+          }
+        },
+        "collection": {
+          "type": "collection",
+          "settings": {
+            "source": "complementary",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "collection"
+      ],
+      "settings": {
+        "products_to_show": 6,
+        "header_alignment": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "section_width": "full",
+        "product_gap": 20,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": ""
+      }
+    },
+    "collapsible-content": {
+      "type": "collapsible-content",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Frequently Asked Questions",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "center"
+          }
+        },
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "heading": "Can I Wear Your Jewelry Daily?",
+            "heading_size": "h4",
+            "heading_tag": "h3",
+            "content": "<p>Absolutely. Our jewelry is crafted for durability and comfort, allowing you to enjoy your favorite pieces from day to night.</p>",
+            "text_size": "medium",
+            "open_by_default": true
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "heading": "Do You Offer Warranty Or Repairs?",
+            "heading_size": "h4",
+            "heading_tag": "h3",
+            "content": "<p>Yes. Every piece is supported by our care and repair service. Contact us if you need help with your jewelry.</p>",
+            "text_size": "medium",
+            "open_by_default": false
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "heading": "Is Your Jewelry Hypoallergenic And Safe For Sensitive Skin?",
+            "heading_size": "h4",
+            "heading_tag": "h3",
+            "content": "<p>Our materials are selected with comfort in mind. Please review each product’s material details if you have sensitivities.</p>",
+            "text_size": "medium",
+            "open_by_default": false
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "heading": "How Do I Care For My Jewelry To Keep It Shining?",
+            "heading_size": "h4",
+            "heading_tag": "h3",
+            "content": "<p>Remove jewelry before showering, swimming or exercising. Keep each piece away from perfume and household chemicals, then gently wipe it with a soft, dry cloth after wear.</p>",
+            "text_size": "medium",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ],
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "button_label": "View all FAQs",
+        "button_link": "/pages/faq",
+        "section_width": "contained",
+        "color_scheme": ""
+      }
+    },
+    "collection-list": {
+      "type": "collection-list",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Explore our collections",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "center"
+          }
+        },
+        "collection-3": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "earrings",
+            "title": "Earrings",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 30
+          }
+        },
+        "collection-4": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "bracelets",
+            "title": "Bracelets",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 30
+          }
+        },
+        "collection-1": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "necklaces",
+            "title": "Necklaces",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 30
+          }
+        },
+        "collection-2": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "rings",
+            "title": "Rings",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "collection-3",
+        "collection-4",
+        "collection-1",
+        "collection-2"
+      ],
+      "settings": {
+        "layout": "grid",
+        "section_width": "full",
+        "column_gap": 16,
+        "header_gap": 48,
+        "layout_desktop": "slider",
+        "layout_mobile": "slider",
+        "show_pagination": true,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "image_ratio": "portrait",
+        "card_alignment": "center",
+        "card_gap": 20,
+        "card_heading_size": "h4",
+        "card_heading_tag": "h3",
+        "height_desktop": "medium",
+        "height_mobile": "medium",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": ""
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "image-with-text-01",
+    "featured-collection-14",
+    "collapsible-content",
+    "collection-list"
   ]
 }

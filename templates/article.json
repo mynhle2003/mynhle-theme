@@ -11,6 +11,29 @@
   "sections": {
     "main": {
       "type": "article",
+      "blocks": {
+        "header": {
+          "type": "article_header",
+          "settings": {}
+        },
+        "content": {
+          "type": "article_content",
+          "settings": {}
+        },
+        "share": {
+          "type": "share_links",
+          "settings": {}
+        },
+        "related": {
+          "type": "related_articles",
+          "settings": {}
+        },
+        "comments": {
+          "type": "comments",
+          "settings": {}
+        }
+      },
+      "block_order": ["header", "content", "share", "related", "comments"],
       "settings": {}
     }
   },

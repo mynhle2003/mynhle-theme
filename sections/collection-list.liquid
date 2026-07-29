@@ -1,0 +1,884 @@
+{% if request.page_type == 'collection' and request.design_mode == false %}
+  <style>{{ 'section-collection-list.css' | inline_asset_content }}</style>
+{% else %}
+  {% render 'section-stylesheet', asset: 'section-collection-list.css', defer_on_home: true %}
+{% endif %}
+{% render 'swiper-stylesheet', defer_on_home: true %}
+
+{% liquid
+  assign collection_card_count = 0
+  for block in section.blocks
+    if block.type == 'collection_card'
+      assign collection_card_count = collection_card_count | plus: 1
+    endif
+  endfor
+
+  assign split_height_desktop = 768
+  assign split_height_tablet = 480
+  case section.settings.height_desktop
+    when 'small'
+      assign split_height_desktop = 600
+      assign split_height_tablet = 400
+    when 'large'
+      assign split_height_desktop = 920
+      assign split_height_tablet = 560
+  endcase
+
+  assign split_height_mobile = 360
+  case section.settings.height_mobile
+    when 'small'
+      assign split_height_mobile = 280
+    when 'large'
+      assign split_height_mobile = 480
+  endcase
+%}
+
+{% if collection_card_count > 0 %}
+  <collection-list
+    {% if section.settings.layout == 'grid' %}data-deferred-module="{{ 'collection-list.js' | asset_url }}"{% endif %}
+    class="collection-list collection-list--{{ section.settings.layout }} collection-list--layout-desktop-{{ section.settings.layout_desktop | default: 'slider' }} collection-list--layout-tablet-{{ section.settings.layout_desktop | default: 'slider' }} collection-list--layout-mobile-{{ section.settings.layout_mobile | default: 'slider' }} color-scheme color-{{ section.settings.color_scheme.id }}{% if section.settings.section_width == 'full' %} full-width{% endif %}"
+    data-section-id="{{ section.id }}"
+    data-layout-desktop="{{ section.settings.layout_desktop | default: 'slider' }}"
+    data-layout-tablet="{{ section.settings.layout_desktop | default: 'slider' }}"
+    data-layout-mobile="{{ section.settings.layout_mobile | default: 'slider' }}"
+    data-columns-desktop="{{ section.settings.columns_desktop }}"
+    data-columns-tablet="{{ section.settings.columns_desktop }}"
+    data-columns-mobile="{{ section.settings.columns_mobile }}"
+    data-show-pagination="{{ section.settings.show_pagination }}"
+    style="--collection-list-columns-desktop: {{ section.settings.columns_desktop }}; --collection-list-columns-tablet: {{ section.settings.columns_desktop }}; --collection-list-columns-mobile: {{ section.settings.columns_mobile }}; --collection-list-column-gap: {{ section.settings.column_gap }}px; --collection-list-header-gap: {{ section.settings.header_gap }}px; --collection-list-card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --collection-list-height-desktop: {{ split_height_desktop }}px; --collection-list-height-tablet: {{ split_height_tablet }}px; --collection-list-height-mobile: {{ split_height_mobile }}px;"
+  >
+    <div class="collection-list__inner section-spacing{% if section.settings.section_width == 'page' %} collection-list__inner--page{% endif %}">
+      {% assign has_prioritized_collection_image = false %}
+      {% for block in section.blocks %}
+        {% if block.type == 'heading' and block.settings.heading != blank %}
+          {% capture header_attributes %}{{ block.shopify_attributes }}{% endcapture %}
+          {% render 'section-header',
+            heading: block.settings.heading,
+            heading_tag: block.settings.heading_tag,
+            heading_size: block.settings.heading_size,
+            heading_class: 'collection-list__heading',
+            alignment: block.settings.alignment,
+            class: 'collection-list__header',
+            tag: 'div',
+            attributes: header_attributes
+          %}
+        {% endif %}
+      {% endfor %}
+
+      <div class="collection-list__carousel">
+        <div class="collection-list__slider{% if section.settings.layout == 'grid' %} swiper{% endif %}"{% if section.settings.layout == 'grid' %} data-collection-list-slider{% endif %}>
+          <ul class="collection-list__grid collection-list__grid--{{ section.settings.layout }}{% if section.settings.layout == 'grid' %} swiper-wrapper{% endif %}" role="list">
+        {% for block in section.blocks %}
+          {% if block.type == 'collection_card' %}
+            {% liquid
+              assign card_collection = block.settings.collection
+              assign card_image = block.settings.image
+              assign card_title = block.settings.title
+              assign card_link = card_collection.url
+              assign card_product_count = card_collection.all_products_count
+              assign card_overlay_opacity = block.settings.overlay_opacity | divided_by: 100.0
+              if section.settings.layout != 'split-promotions' and card_overlay_opacity < 0.45
+                assign card_overlay_opacity = 0.45
+              endif
+              assign card_overlay_color = '#000000' | color_modify: 'alpha', card_overlay_opacity
+
+              if card_image == blank and card_collection != blank
+                assign card_image = card_collection.image
+                if card_image == blank
+                  assign first_product = card_collection.products.first
+                  assign card_image = first_product.featured_image
+                endif
+              endif
+
+              if card_title == blank
+                assign card_title = card_collection.title
+              endif
+              if card_title == blank
+                assign card_title = 'collection_list.collection' | t
+              endif
+
+              assign card_color_scheme = section.settings.color_scheme
+              if block.settings.override_color_scheme and block.settings.color_scheme != blank
+                assign card_color_scheme = block.settings.color_scheme
+              endif
+
+              assign card_alt = card_image.alt | default: card_title
+              assign columns_desktop = section.settings.columns_desktop | default: 1
+              assign columns_tablet = section.settings.columns_desktop | default: 1
+              assign columns_mobile = section.settings.columns_mobile | default: 1
+              assign desktop_card_width = 100 | divided_by: columns_desktop
+              assign tablet_card_width = 100 | divided_by: columns_tablet
+              assign mobile_card_width = 100 | divided_by: columns_mobile
+              assign card_sizes = '(min-width: 990px) ' | append: desktop_card_width | append: 'vw, (min-width: 750px) ' | append: tablet_card_width | append: 'vw, ' | append: mobile_card_width | append: 'vw'
+              if section.settings.layout == 'split-promotions'
+                assign card_sizes = '(min-width: 750px) 50vw, 100vw'
+              endif
+
+              assign card_loading = 'lazy'
+              assign card_fetchpriority = 'auto'
+              assign card_preload = false
+              assign card_decoding = 'async'
+              if request.page_type == 'collection'
+                assign card_fetchpriority = 'low'
+              endif
+              if request.page_type == 'collection' and card_image != blank and has_prioritized_collection_image == false
+                assign card_loading = 'eager'
+                assign card_fetchpriority = 'high'
+                assign card_preload = true
+                assign card_decoding = 'sync'
+                assign has_prioritized_collection_image = true
+              endif
+            %}
+
+            <li class="collection-list__item{% if section.settings.layout == 'grid' %} swiper-slide{% endif %}" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+              {% if card_link != blank and section.settings.layout != 'split-promotions' %}
+                <a
+                  class="collection-list__card collection-list__card--{{ section.settings.layout }} color-scheme color-{{ card_color_scheme.id }}"
+                  href="{{ card_link }}"
+                  style="--collection-list-image-position: {{ block.settings.focal_point }}; --collection-list-overlay-color: {{ card_overlay_color }};"
+                >
+              {% else %}
+                <div
+                  class="collection-list__card collection-list__card--{{ section.settings.layout }} color-scheme color-{{ card_color_scheme.id }}"
+                  style="--collection-list-image-position: {{ block.settings.focal_point }}; --collection-list-overlay-color: {{ card_overlay_color }};"
+                >
+              {% endif %}
+
+                <div class="collection-list__media collection-list__media--{{ section.settings.image_ratio }}">
+                  {% if card_image != blank %}
+                    {% render 'responsive-image',
+                      image: card_image,
+                      max_width: 1400,
+                      widths: '320, 480, 640, 800, 1000, 1200, 1400',
+                      sizes: card_sizes,
+                      class: 'collection-list__image',
+                      loading: card_loading,
+                      fetchpriority: card_fetchpriority,
+                      preload: card_preload,
+                      decoding: card_decoding,
+                      alt: card_alt
+                    %}
+                  {% else %}
+                    {% render 'media-placeholder', class_name: 'collection-list__placeholder' %}
+                  {% endif %}
+                </div>
+
+                {% if section.settings.layout == 'split-promotions' %}
+                  <span class="collection-list__overlay" aria-hidden="true"></span>
+                  <div class="collection-list__content collection-list__content--{{ section.settings.card_alignment }} collection-list__content--position-{{ block.settings.content_position }}">
+                    {% if block.settings.eyebrow != blank %}
+                      <span class="collection-list__eyebrow">{{ block.settings.eyebrow | escape }}</span>
+                    {% endif %}
+                    <{{ section.settings.card_heading_tag | default: 'h3' }} class="collection-list__promotion-heading collection-list__promotion-heading--{{ section.settings.card_heading_size | default: 'h3' }} heading--{{ section.settings.card_heading_size | default: 'h3' }} jovie-heading--{{ section.settings.card_heading_size | default: 'h3' }}">
+                      {{ card_title | escape }}
+                    </{{ section.settings.card_heading_tag | default: 'h3' }}>
+                    {% if block.settings.button_label != blank and card_link != blank %}
+                      <a class="collection-list__button button button--{{ block.settings.button_style | default: 'tertiary' }}" href="{{ card_link }}">
+                        {{ block.settings.button_label | escape }}
+                      </a>
+                    {% endif %}
+                  </div>
+                {% else %}
+                  <span class="collection-list__overlay" aria-hidden="true"></span>
+                  <span class="collection-list__content collection-list__content--{{ section.settings.card_alignment }} collection-list__content--position-bottom">
+                    <{{ section.settings.card_heading_tag | default: 'h3' }} class="collection-list__title collection-list__title--{{ section.settings.card_heading_size | default: 'h3' }} heading--{{ section.settings.card_heading_size | default: 'h3' }} jovie-heading--{{ section.settings.card_heading_size | default: 'h3' }}">
+                      {{ card_title | escape }}
+                    </{{ section.settings.card_heading_tag | default: 'h3' }}>
+                    {% if block.settings.show_product_count != false and card_collection != blank %}
+                      <span class="collection-list__count">
+                        {{ 'collection.product_count' | t: count: card_product_count }}
+                      </span>
+                    {% endif %}
+                  </span>
+                {% endif %}
+
+              {% if card_link != blank and section.settings.layout != 'split-promotions' %}
+                </a>
+              {% else %}
+                </div>
+              {% endif %}
+            </li>
+          {% endif %}
+        {% endfor %}
+          </ul>
+        </div>
+
+        {% if section.settings.layout == 'grid' %}
+          <button
+            class="collection-list__navigation-button collection-list__navigation-button--previous"
+            type="button"
+            aria-label="{{ 'collection_list.previous_item' | t | escape }}"
+            data-collection-list-previous
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M14.5 5 7.5 12l7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button
+            class="collection-list__navigation-button collection-list__navigation-button--next"
+            type="button"
+            aria-label="{{ 'collection_list.next_item' | t | escape }}"
+            data-collection-list-next
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        {% endif %}
+      </div>
+
+      {% if section.settings.layout == 'grid' and section.settings.show_pagination %}
+        <div class="collection-list__pagination swiper-pagination" data-collection-list-pagination></div>
+      {% endif %}
+    </div>
+  </collection-list>
+{% endif %}
+
+
+
+{% schema %}
+{
+  "name": "Collection list",
+  "tag": "section",
+  "class": "section-collection-list",
+  "max_blocks": 7,
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "split-promotions",
+          "label": "Split promotions"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "page",
+          "label": "Page width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Column gap",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "header_gap",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Header gap",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Grid",
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "layout_desktop",
+      "label": "Desktop layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "slider",
+          "label": "Slider"
+        }
+      ],
+      "default": "slider",
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "layout_mobile",
+      "label": "Mobile layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "slider",
+          "label": "Slider"
+        }
+      ],
+      "default": "slider",
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show slider pagination",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Desktop columns / items",
+      "default": 3,
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns / items",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2",
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        }
+      ],
+      "default": "portrait",
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "card_alignment",
+      "label": "Card text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Image to text gap",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "card_heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "XX-large"
+        },
+        {
+          "value": "h2",
+          "label": "X-large"
+        },
+        {
+          "value": "h3",
+          "label": "Large"
+        },
+        {
+          "value": "h4",
+          "label": "Medium"
+        },
+        {
+          "value": "h5",
+          "label": "Small"
+        },
+        {
+          "value": "h6",
+          "label": "X-small"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "select",
+      "id": "card_heading_tag",
+      "label": "HTML Tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "header",
+      "content": "Split promotion heights",
+      "visible_if": "{{ section.settings.layout == 'split-promotions' }}"
+    },
+    {
+      "type": "select",
+      "id": "height_desktop",
+      "label": "Desktop height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.layout == 'split-promotions' }}"
+    },
+    {
+      "type": "select",
+      "id": "height_mobile",
+      "label": "Mobile card height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.layout == 'split-promotions' }}"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop By Category"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading size",
+          "options": [
+            {
+              "value": "h1",
+              "label": "XX-large"
+            },
+            {
+              "value": "h2",
+              "label": "X-large"
+            },
+            {
+              "value": "h3",
+              "label": "Large"
+            },
+            {
+              "value": "h4",
+              "label": "Medium"
+            },
+            {
+              "value": "h5",
+              "label": "Small"
+            },
+            {
+              "value": "h6",
+              "label": "X-small"
+            }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "HTML Tag",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "text_alignment",
+          "id": "alignment",
+          "label": "Alignment",
+          "default": "center"
+        }
+      ]
+    },
+    {
+      "type": "collection_card",
+      "name": "Collection card",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom title"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_product_count",
+          "label": "Show product count",
+          "info": "Uses the selected collection's total product count.",
+          "default": true,
+          "visible_if": "{{ section.settings.layout == 'grid' }}"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "visible_if": "{{ section.settings.layout == 'split-promotions' }}"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "visible_if": "{{ section.settings.layout == 'split-promotions' }}"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "CTA",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            },
+            {
+              "value": "tertiary",
+              "label": "Tertiary"
+            }
+          ],
+          "default": "tertiary",
+          "visible_if": "{{ section.settings.layout == 'split-promotions' }}"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "Text vertical position",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ],
+          "default": "bottom",
+          "visible_if": "{{ section.settings.layout == 'split-promotions' }}"
+        },
+        {
+          "type": "header",
+          "content": "Media"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image"
+        },
+        {
+          "type": "select",
+          "id": "focal_point",
+          "label": "Image focal point",
+          "options": [
+            {
+              "value": "left top",
+              "label": "Top left"
+            },
+            {
+              "value": "center top",
+              "label": "Top center"
+            },
+            {
+              "value": "right top",
+              "label": "Top right"
+            },
+            {
+              "value": "left center",
+              "label": "Center left"
+            },
+            {
+              "value": "center center",
+              "label": "Center"
+            },
+            {
+              "value": "right center",
+              "label": "Center right"
+            },
+            {
+              "value": "left bottom",
+              "label": "Bottom left"
+            },
+            {
+              "value": "center bottom",
+              "label": "Bottom center"
+            },
+            {
+              "value": "right bottom",
+              "label": "Bottom right"
+            }
+          ],
+          "default": "center center"
+        },
+        {
+          "type": "header",
+          "content": "Appearance"
+        },
+        {
+          "type": "checkbox",
+          "id": "override_color_scheme",
+          "label": "Use custom color scheme",
+          "info": "Overrides the Collection list color scheme for this card.",
+          "default": false
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Color scheme",
+          "default": "scheme-1",
+          "visible_if": "{{ block.settings.override_color_scheme }}"
+        },
+        {
+          "type": "header",
+          "content": "Overlay text on image"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Overlay opacity",
+          "default": 20
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list",
+      "category": "Collections",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "New arrivals"
+          }
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "Everyday edit"
+          }
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "Occasion pieces"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Collection list split promotions",
+      "category": "Collections",
+      "settings": {
+        "layout": "split-promotions",
+        "height_desktop": "medium",
+        "height_mobile": "medium",
+        "card_heading_size": "h3",
+        "card_heading_tag": "h3"
+      },
+      "blocks": [
+        {
+          "type": "collection_card",
+          "settings": {
+            "eyebrow": "Sale up to 20%",
+            "title": "The signature edit",
+            "button_label": "Shop all",
+            "overlay_opacity": 0
+          }
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "The new collection",
+            "button_label": "Discover more",
+            "overlay_opacity": 25
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

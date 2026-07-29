@@ -1,0 +1,520 @@
+{% liquid
+  assign desktop_image = section.settings.image
+  assign mobile_image = section.settings.mobile_image
+  assign desktop_image = desktop_image | default: mobile_image
+%}
+
+<section
+  class="newsletter-section newsletter-section--height-{{ section.settings.height_mode }} newsletter-section--horizontal-{{ section.settings.content_horizontal }} newsletter-section--vertical-{{ section.settings.content_vertical }}{% if section.settings.center_text %} newsletter-section--center-text{% endif %}{% if section.settings.section_width == 'full' %} full-width{% endif %} color-scheme color-{{ section.settings.color_scheme.id }}"
+  style="--newsletter-height-percent: {{ section.settings.height_percent }}; --newsletter-height-desktop: {{ section.settings.height_desktop }}px; --newsletter-height-mobile: {{ section.settings.height_mobile }}px; --newsletter-container-width: {{ section.settings.container_width }}px; --newsletter-container-width-mobile: {{ section.settings.container_width_mobile }}px; --newsletter-content-width: {{ section.settings.content_width }}px; --newsletter-container-padding: {{ section.settings.container_padding }}px; --newsletter-container-padding-mobile: {{ section.settings.container_padding_mobile }}px; --newsletter-block-gap: {{ section.settings.block_gap }}px; --newsletter-padding-top: {{ section.settings.padding_top }}px; --newsletter-padding-bottom: {{ section.settings.padding_bottom }}px; --newsletter-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+>
+  <div class="newsletter-section__media" aria-hidden="true">
+    {% if desktop_image != blank %}
+      {% render 'responsive-picture', image: desktop_image, mobile_image: mobile_image, max_width: 2400, mobile_max_width: 1400, widths: '640, 960, 1200, 1600, 2000, 2400', mobile_widths: '480, 640, 750, 960, 1200, 1400', sizes: '100vw', class: 'newsletter-section__image newsletter-section__image--desktop', loading: 'lazy', decorative: true %}
+    {% elsif section.settings.asset_image != blank %}
+      <img
+        src="{{ section.settings.asset_image | asset_url }}"
+        class="newsletter-section__image newsletter-section__image--desktop"
+        loading="lazy"
+        alt=""
+        width="1920"
+        height="1080"
+      >
+    {% else %}
+      {% render 'media-placeholder', class_name: 'newsletter-section__image newsletter-section__image--desktop', asset_name: 'placeholder-image-default-2.svg' %}
+    {% endif %}
+      <span class="newsletter-section__overlay"></span>
+  </div>
+
+  <div class="newsletter-section__placement">
+    <div class="newsletter-section__container{% if section.settings.fill_content_container %} newsletter-section__container--filled color-scheme color-{{ section.settings.content_color_scheme.id }}{% endif %}">
+      <div class="newsletter-section__content">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'heading' %}
+              {% if block.settings.heading != blank %}
+                <{{ block.settings.heading_tag }} class="newsletter-section__heading newsletter-section__heading--{{ block.settings.heading_size }} jovie-heading--{{ block.settings.heading_size }} heading--{{ block.settings.heading_size }} content-heading--{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+                  {{ block.settings.heading | escape }}
+                </{{ block.settings.heading_tag }}>
+              {% endif %}
+
+            {% when 'line' %}
+              <div class="newsletter-section__divider-wrap" {{ block.shopify_attributes }}>
+                <span class="newsletter-section__divider newsletter-section__divider--{{ block.settings.width }}" style="--newsletter-divider-opacity: {{ block.settings.opacity }}%; --newsletter-divider-thickness: {{ block.settings.thickness }}px;"></span>
+              </div>
+
+            {% when 'text' %}
+              {% if block.settings.text != blank %}
+                <div class="newsletter-section__text newsletter-section__text--{{ block.settings.text_size }} text-block text-block--{{ block.settings.text_size | default: 'small' }} rte" {{ block.shopify_attributes }}>
+                  {{ block.settings.text }}
+                </div>
+              {% endif %}
+
+            {% when 'newsletter_form' %}
+              {% liquid
+                assign newsletter_form_id = 'NewsletterForm-' | append: section.id | append: '-' | append: block.id
+                assign email_label = block.settings.email_label
+                if email_label == blank
+                  assign email_label = 'footer.email' | t
+                endif
+              %}
+              <div class="newsletter-section__form-block" {{ block.shopify_attributes }}>
+                {% form 'customer', id: newsletter_form_id, class: 'newsletter-section__form' %}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <div class="newsletter-section__fields newsletter-section__fields--{{ block.settings.form_layout }}">
+                    <div class="newsletter-section__field">
+                      {% unless block.settings.hide_label %}
+                        <label class="newsletter-section__label" for="{{ newsletter_form_id }}-email">
+                          {{ email_label | escape }}{% if block.settings.show_required_marker %}<span aria-hidden="true">*</span>{% endif %}
+                        </label>
+                      {% endunless %}
+                      <input
+                        id="{{ newsletter_form_id }}-email"
+                        type="email"
+                        name="contact[email]"
+                        value="{{ form.email | escape }}"
+                        autocomplete="email"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        aria-label="{{ email_label | escape }}"
+                        {% if block.settings.email_placeholder != blank %}placeholder="{{ block.settings.email_placeholder | escape }}"{% endif %}
+                        required
+                      >
+                    </div>
+                    <button class="button button--{{ block.settings.button_style }}" type="submit">
+                      {{ block.settings.button_label | escape }}
+                    </button>
+                  </div>
+
+                  {% if form.posted_successfully? %}
+                    <p class="newsletter-section__message" tabindex="-1">{{ block.settings.success_message | escape }}</p>
+                  {% endif %}
+                  {% if form.errors %}
+                    <div class="newsletter-section__message newsletter-section__message--error" role="alert">
+                      {{ form.errors | default_errors }}
+                    </div>
+                  {% endif %}
+                {% endform %}
+              </div>
+          {% endcase %}
+        {% endfor %}
+
+        {% if section.settings.show_password_message and template.name == 'password' and shop.password_message != blank %}
+          <p class="newsletter-section__password-message">{{ shop.password_message }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .newsletter-section {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    isolation: isolate;
+    padding-top: var(--newsletter-padding-top);
+    padding-bottom: var(--newsletter-padding-bottom);
+    background: var(--gradient-background, var(--color-background));
+  }
+
+  .newsletter-section--height-percent {
+    min-height: calc(var(--newsletter-height-percent) * 1svh);
+  }
+
+  .newsletter-section--height-fixed {
+    min-height: var(--newsletter-height-desktop);
+  }
+
+  .newsletter-section__media,
+  .newsletter-section__image,
+  .newsletter-section__overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .newsletter-section__media {
+    z-index: -1;
+  }
+
+  .newsletter-section__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+  .newsletter-section__overlay {
+    background: rgb(0 0 0 / var(--newsletter-overlay-opacity));
+  }
+
+  .newsletter-section__placement {
+    display: flex;
+    width: 100%;
+    min-height: 100%;
+    align-items: center;
+    padding-inline: var(--page-margin);
+  }
+
+  .newsletter-section--horizontal-left .newsletter-section__placement {
+    justify-content: flex-start;
+  }
+
+  .newsletter-section--horizontal-center .newsletter-section__placement {
+    justify-content: center;
+  }
+
+  .newsletter-section--horizontal-right .newsletter-section__placement {
+    justify-content: flex-end;
+  }
+
+  .newsletter-section--vertical-top .newsletter-section__placement {
+    align-items: flex-start;
+  }
+
+  .newsletter-section--vertical-center .newsletter-section__placement {
+    align-items: center;
+  }
+
+  .newsletter-section--vertical-bottom .newsletter-section__placement {
+    align-items: flex-end;
+  }
+
+  .newsletter-section__container {
+    width: min(100%, var(--newsletter-container-width));
+  }
+
+  .newsletter-section__container--filled {
+    padding: var(--newsletter-container-padding);
+    background: var(--gradient-background, var(--color-background));
+    color: var(--color-text);
+  }
+
+  .newsletter-section__content {
+    display: grid;
+    width: min(100%, var(--newsletter-content-width));
+    gap: var(--newsletter-block-gap);
+    margin-inline: auto;
+  }
+
+  .newsletter-section--center-text .newsletter-section__content {
+    text-align: center;
+  }
+
+  .newsletter-section__heading {
+    margin: 0;
+    color: var(--color-heading);
+  }
+
+  .newsletter-section__heading--h1 {
+    font-size: var(--font-h1-size);
+    letter-spacing: var(--font-h1-letter-spacing);
+    line-height: var(--font-h1-line-height);
+    text-transform: var(--font-h1-text-case);
+  }
+
+  .newsletter-section__heading--h2 {
+    font-size: var(--font-h2-size);
+    letter-spacing: var(--font-h2-letter-spacing);
+    line-height: var(--font-h2-line-height);
+    text-transform: var(--font-h2-text-case);
+  }
+
+  .newsletter-section__heading--h3 {
+    font-size: var(--font-h3-size);
+    letter-spacing: var(--font-h3-letter-spacing);
+    line-height: var(--font-h3-line-height);
+    text-transform: var(--font-h3-text-case);
+  }
+
+  .newsletter-section__divider-wrap {
+    display: flex;
+    width: 100%;
+  }
+
+  .newsletter-section--center-text .newsletter-section__divider-wrap {
+    justify-content: center;
+  }
+
+  .newsletter-section__divider {
+    display: block;
+    height: var(--newsletter-divider-thickness);
+    background: color-mix(in srgb, var(--color-text) var(--newsletter-divider-opacity), transparent);
+  }
+
+  .newsletter-section__divider--full {
+    width: 100%;
+  }
+
+  .newsletter-section__divider--half {
+    width: 50%;
+  }
+
+  .newsletter-section__divider--short {
+    width: 80px;
+  }
+
+  .newsletter-section__text {
+    color: var(--color-text);
+    line-height: var(--body-line-height);
+  }
+
+  .newsletter-section__text--small {
+    font-size: var(--font-body-small);
+  }
+
+  .newsletter-section__text--body {
+    font-size: var(--font-body-base);
+  }
+
+  .newsletter-section__text--large {
+    font-size: var(--font-body-large);
+  }
+
+  .newsletter-section__text > * {
+    margin: 0;
+  }
+
+  .newsletter-section__form,
+  .newsletter-section__fields {
+    display: grid;
+    gap: 12px;
+  }
+
+  .newsletter-section__fields--inline {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .newsletter-section__field {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .newsletter-section__label {
+    color: var(--color-heading);
+    font-size: var(--font-caption);
+    letter-spacing: var(--font-eyebrow-letter-spacing);
+    line-height: var(--font-eyebrow-line-height);
+    text-transform: var(--font-eyebrow-text-case);
+  }
+
+  .newsletter-section__field input {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--control-height);
+    padding-inline: 16px;
+    border: 1px solid color-mix(in srgb, var(--color-heading) 72%, transparent);
+    border-radius: var(--style-border-radius-inputs);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  .newsletter-section__field input::placeholder {
+    color: color-mix(in srgb, var(--color-text) 65%, transparent);
+    opacity: 1;
+  }
+
+  .newsletter-section__field input:focus-visible {
+    border-color: var(--color-heading);
+    outline: 2px solid var(--color-heading);
+    outline-offset: 2px;
+  }
+
+  .newsletter-section__fields--stacked .button {
+    width: 100%;
+  }
+
+  .newsletter-section__fields--inline .button {
+    white-space: nowrap;
+  }
+
+  .newsletter-section__message,
+  .newsletter-section__password-message {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-body-small);
+    line-height: 1.5;
+  }
+
+  .newsletter-section__message--error {
+    color: var(--color-sale-price);
+  }
+
+  .newsletter-section__message--error ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .newsletter-section {
+      padding-top: calc(var(--newsletter-padding-top) * 0.75);
+      padding-bottom: calc(var(--newsletter-padding-bottom) * 0.75);
+    }
+
+    .newsletter-section--height-fixed {
+      min-height: var(--newsletter-height-mobile);
+    }
+
+    .newsletter-section__placement {
+      padding-inline: var(--page-margin);
+    }
+
+    .newsletter-section__container {
+      width: min(100%, var(--newsletter-container-width-mobile));
+    }
+
+    .newsletter-section__container--filled {
+      padding: var(--newsletter-container-padding-mobile);
+    }
+
+    .newsletter-section__fields--inline {
+      grid-template-columns: 1fr;
+      align-items: stretch;
+    }
+
+    .newsletter-section__fields--inline .button {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .newsletter-section * {
+      scroll-behavior: auto;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "section-newsletter",
+  "settings": [
+    { "type": "header", "content": "Media" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Landscape (3:2) and wide (16:9) images work best." },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Uses the desktop image when empty." },
+    { "type": "text", "id": "asset_image", "label": "Theme asset filename", "info": "Used when no Shopify image is selected." },
+    { "type": "range", "id": "overlay_opacity", "label": "Image overlay opacity", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 0 },
+    { "type": "select", "id": "height_mode", "label": "Height mode", "options": [{ "value": "percent", "label": "Percent of viewport" }, { "value": "fixed", "label": "Fixed" }, { "value": "adapt", "label": "Adapt to content" }], "default": "percent" },
+    { "type": "range", "id": "height_percent", "label": "Height", "min": 40, "max": 100, "step": 5, "unit": "%", "default": 95, "visible_if": "{{ section.settings.height_mode == 'percent' }}" },
+    { "type": "range", "id": "height_desktop", "label": "Desktop height", "min": 400, "max": 1000, "step": 20, "unit": "px", "default": 720, "visible_if": "{{ section.settings.height_mode == 'fixed' }}" },
+    { "type": "range", "id": "height_mobile", "label": "Mobile height", "min": 360, "max": 900, "step": 20, "unit": "px", "default": 620, "visible_if": "{{ section.settings.height_mode == 'fixed' }}" },
+    { "type": "checkbox", "id": "center_text", "label": "Center text", "default": false },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    { "type": "select", "id": "content_vertical", "label": "Vertical content position", "options": [{ "value": "top", "label": "Top" }, { "value": "center", "label": "Center" }, { "value": "bottom", "label": "Bottom" }], "default": "center" },
+    { "type": "select", "id": "content_horizontal", "label": "Horizontal content position", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+    { "type": "checkbox", "id": "fill_content_container", "label": "Fill content container", "default": true },
+    { "type": "range", "id": "container_width", "label": "Content container width", "min": 420, "max": 1200, "step": 20, "unit": "px", "default": 720 },
+    { "type": "range", "id": "container_width_mobile", "label": "Mobile content container width", "min": 240, "max": 420, "step": 10, "unit": "px", "default": 240 },
+    { "type": "range", "id": "content_width", "label": "Content width", "min": 280, "max": 720, "step": 20, "unit": "px", "default": 480 },
+    { "type": "select", "id": "section_width", "label": "Section width", "options": [{ "value": "full", "label": "Full width" }, { "value": "wide", "label": "Wide" }], "default": "full" },
+    { "type": "range", "id": "container_padding", "label": "Content container padding", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "container_padding_mobile", "label": "Mobile content container padding", "min": 16, "max": 48, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "block_gap", "label": "Space between blocks", "min": 8, "max": 48, "step": 4, "unit": "px", "default": 24 },
+    { "type": "checkbox", "id": "show_password_message", "label": "Show store password message", "default": true, "info": "Only appears on the password page." },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    { "type": "color_scheme", "id": "content_color_scheme", "label": "Content color scheme", "default": "scheme-1", "visible_if": "{{ section.settings.fill_content_container }}" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-4" }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Opening soon" },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading size",
+          "options": [
+            { "value": "h1", "label": "XX-large" },
+            { "value": "h2", "label": "X-large" },
+            { "value": "h3", "label": "Large" },
+            { "value": "h4", "label": "Medium" },
+            { "value": "h5", "label": "Small" },
+            { "value": "h6", "label": "X-small" }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "HTML Tag",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" },
+            { "value": "h5", "label": "H5" },
+            { "value": "h6", "label": "H6" }
+          ],
+          "default": "h2"
+        },
+        { "type": "text_alignment", "id": "alignment", "label": "Alignment", "default": "left" }
+      ]
+    },
+    {
+      "type": "line",
+      "name": "Line",
+      "limit": 1,
+      "settings": [
+        { "type": "select", "id": "width", "label": "Width", "options": [{ "value": "full", "label": "Full" }, { "value": "half", "label": "Half" }, { "value": "short", "label": "Short" }], "default": "full" },
+        { "type": "range", "id": "thickness", "label": "Thickness", "min": 1, "max": 4, "step": 1, "unit": "px", "default": 1 },
+        { "type": "range", "id": "opacity", "label": "Opacity", "min": 10, "max": 100, "step": 10, "unit": "%", "default": 30 }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 1,
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Be the first to know when we launch.</p>" },
+        { "type": "select", "id": "text_size", "label": "Text size", "options": [{ "value": "small", "label": "Small" }, { "value": "body", "label": "Body" }, { "value": "large", "label": "Large" }], "default": "small" }
+      ]
+    },
+    {
+      "type": "newsletter_form",
+      "name": "Newsletter form",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "email_label", "label": "Email label", "default": "Email" },
+        { "type": "text", "id": "email_placeholder", "label": "Email placeholder" },
+        { "type": "checkbox", "id": "hide_label", "label": "Hide email label", "default": false },
+        { "type": "checkbox", "id": "show_required_marker", "label": "Show required marker", "default": true },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" },
+        { "type": "select", "id": "button_style", "label": "Button style", "options": [{ "value": "primary", "label": "Primary" }, { "value": "secondary", "label": "Secondary" }], "default": "primary" },
+        { "type": "select", "id": "form_layout", "label": "Form layout", "options": [{ "value": "stacked", "label": "Stacked" }, { "value": "inline", "label": "Inline" }], "default": "stacked" },
+        { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you for subscribing." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter",
+      "category": "Marketing",
+      "blocks": [
+        { "type": "heading" },
+        { "type": "line" },
+        { "type": "text" },
+        { "type": "newsletter_form" }
+      ]
+    }
+  ]
+}
+{% endschema %}

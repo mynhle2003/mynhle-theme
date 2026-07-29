@@ -11,7 +11,22 @@
   "sections": {
     "main": {
       "type": "collections",
-      "settings": {}
+      "settings": {
+        "heading": "Collections",
+        "description": "",
+        "text_alignment": "center",
+        "section_width": "page",
+        "image_ratio": "portrait",
+        "card_text_alignment": "left",
+        "show_product_count": true,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "grid_gap": 16,
+        "collections_per_page": 8,
+        "padding_top": 72,
+        "padding_bottom": 96,
+        "color_scheme": ""
+      }
     }
   },
   "order": [

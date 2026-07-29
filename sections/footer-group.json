@@ -13,13 +13,173 @@
   "sections": {
     "footer": {
       "type": "footer",
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Join Our Community",
+            "heading_size": "h3",
+            "heading_tag": "h2",
+            "text": "<p>Join our newsletter to stay up to date on features and releases.</p>",
+            "text_size": "medium",
+            "placeholder": "Enter your email",
+            "button_label": "Subscribe",
+            "disclaimer": "<p>By subscribing, you agree to our Terms of Service and Privacy Policy.</p>",
+            "facebook_url": "",
+            "instagram_url": "",
+            "pinterest_url": "",
+            "tiktok_url": ""
+          }
+        },
+        "about": {
+          "type": "menu",
+          "settings": {
+            "heading": "About Us",
+            "heading_size": "h4",
+            "heading_tag": "h3",
+            "menu": "footer-about"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "heading_size": "h4",
+            "heading_tag": "h3",
+            "menu": "footer-help"
+          }
+        },
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "heading_size": "h4",
+            "heading_tag": "h3",
+            "menu": "footer-shop"
+          }
+        },
+        "wordmark": {
+          "type": "wordmark",
+          "settings": {
+            "text": "Jovie"
+          }
+        },
+        "copyright": {
+          "type": "copyright",
+          "settings": {
+            "text": "Powered by Shopify"
+          }
+        },
+        "localization": {
+          "type": "localization",
+          "settings": {
+            "show_country_selector": true,
+            "show_language_selector": true
+          }
+        },
+        "legal": {
+          "type": "legal_menu",
+          "settings": {
+            "menu": ""
+          }
+        },
+        "payments": {
+          "type": "payments",
+          "settings": {
+            "show_payment_icons": true
+          }
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "about",
+        "help",
+        "shop",
+        "wordmark",
+        "copyright",
+        "localization",
+        "legal",
+        "payments"
+      ],
       "settings": {
-        "menu": "",
-        "show_payment_icons": true
+        "column_gap": 48,
+        "section_width": "page",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "offer_flyout": {
+      "type": "offer-flyout",
+      "blocks": {
+        "preference_rings": {
+          "type": "preference",
+          "settings": {
+            "label": "Rings",
+            "customer_tag": "Preference: Rings"
+          }
+        },
+        "preference_earrings": {
+          "type": "preference",
+          "settings": {
+            "label": "Earrings",
+            "customer_tag": "Preference: Earrings"
+          }
+        },
+        "preference_necklaces": {
+          "type": "preference",
+          "settings": {
+            "label": "Necklaces",
+            "customer_tag": "Preference: Necklaces"
+          }
+        },
+        "preference_bracelets": {
+          "type": "preference",
+          "settings": {
+            "label": "Bracelets",
+            "customer_tag": "Preference: Bracelets"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "email_label": "Email address",
+            "email_placeholder": "Email address",
+            "button_label": "Unlock 20% off"
+          }
+        }
+      },
+      "block_order": [
+        "preference_rings",
+        "preference_earrings",
+        "preference_necklaces",
+        "preference_bracelets",
+        "newsletter"
+      ],
+      "settings": {
+        "hide_for_customers": true,
+        "badge": "Newsletter",
+        "heading": "Get 20% off your first order",
+        "heading_size": "h3",
+        "preference_heading": "Which pieces are you drawn to?",
+        "description": "<p>Subscribe for updates and exclusive offers. Unsubscribe anytime.</p>",
+        "description_size": "small",
+        "center_text": true,
+        "image": "shopify://shop_images/omniselle-home-hero-primary.png",
+        "show_image_mobile": false,
+        "image_ratio": "original",
+        "image_link": "",
+        "image_new_tab": false,
+        "tab_label": "Newsletter",
+        "invert_tab_colors": true,
+        "color_scheme": "scheme-2",
+        "show_delay": 10,
+        "frequency": "1_day"
       }
     }
   },
   "order": [
-    "footer"
+    "footer",
+    "offer_flyout"
   ]
 }

@@ -1,0 +1,49 @@
+{% assign product = closest.product | default: product %}
+{% assign form_id = 'product-form-' | append: section.id %}
+{% if template.suffix != blank %}{% assign form_id = form_id | append: '-' | append: template.suffix %}{% endif %}
+{% form 'product', product, id: form_id, novalidate: 'novalidate', data-product-form: '' %}
+  {% render 'product-form', product: product %}
+  {% render 'buy-buttons',
+    product: product,
+    variant: product.selected_or_first_available_variant,
+    block: block,
+    form: form,
+    form_id: form_id,
+    section_id: section.id
+  %}
+{% endform %}
+{% schema %}
+{
+  "name": "Product buy buttons",
+  "settings": [
+    {
+      "type": "select",
+      "id": "button_layout",
+      "label": "Button layout",
+      "options": [
+        {
+          "value": "inline",
+          "label": "Quantity and Add to cart in one row"
+        },
+        {
+          "value": "stacked",
+          "label": "Stacked"
+        }
+      ],
+      "default": "inline"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show quantity selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout buttons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,359 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "about_intro": {
+      "type": "image-with-text",
+      "blocks": {
+        "media": {
+          "type": "media",
+          "settings": {
+            "alt": "Jewellery collection",
+            "desktop_image_ratio": "landscape",
+            "mobile_image_ratio": "landscape",
+            "focal_point": "center"
+          }
+        },
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Our story"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Us",
+            "heading_size": "h2",
+            "heading_tag": "h1",
+            "alignment": "left"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We are endlessly inspired and moved by the earth and all of her magic. Our fascination with the natural world informs jewellery that will be a reminder of her beauty to others who wear them.</p><p>In 2022, we chose to extend our narrative, which began in Toronto, to Bangkok, a city where rich culture intertwines with historical expertise of jewellery artisans.</p>",
+            "text_size": "medium"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Discover more",
+            "style": "tertiary"
+          }
+        }
+      },
+      "block_order": [
+        "media",
+        "eyebrow",
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "content_alignment": "left",
+        "section_width": "page",
+        "column_gap": 96,
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "collection_quote": {
+      "type": "testimonials",
+      "blocks": {
+        "quote": {
+          "type": "testimonial",
+          "settings": {
+            "icon_size": "small",
+            "quote": "When designing this collection, we wanted to strike a balance between bold silhouettes and timeless proportions. The result is a series of rings that feel effortless, yet striking.",
+            "quote_size": "h3",
+            "author": "Clem",
+            "role": "Founder of Omniselle",
+            "attribution_size": "small"
+          }
+        }
+      },
+      "block_order": ["quote"],
+      "settings": {
+        "layout_desktop": "grid",
+        "layout_mobile": "grid",
+        "show_pagination": false,
+        "columns_desktop": 1,
+        "columns_mobile": "1",
+        "section_width": "full",
+        "container_width": 900,
+        "content_gap": 20,
+        "column_gap": 28,
+        "row_gap": 40,
+        "color_scheme": "scheme-2",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "sustainability": {
+      "type": "video-banner",
+      "blocks": {
+        "media": {
+          "type": "video",
+          "settings": {
+            "focal_point": "center center",
+            "muted": true,
+            "accessibility_label": "Jewellery craft process",
+            "play_label": "Play sustainability video"
+          }
+        },
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Introducing"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sustainability & Ethics",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "center"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Our sustainability",
+            "style": "secondary"
+          }
+        }
+      },
+      "block_order": ["media", "eyebrow", "heading", "button"],
+      "settings": {
+        "content_position": "center",
+        "content_width": 680,
+        "section_width": "full",
+        "overlay_opacity": 30,
+        "height_desktop": 560,
+        "height_tablet": 480,
+        "height_mobile": 420,
+        "content_padding": 40,
+        "autoplay": true,
+        "loop": true,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "founder_story": {
+      "type": "image-with-text",
+      "blocks": {
+        "media": {
+          "type": "media",
+          "settings": {
+            "alt": "Founder portrait",
+            "desktop_image_ratio": "landscape",
+            "mobile_image_ratio": "landscape",
+            "focal_point": "center"
+          }
+        },
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": { "text": "Invest now, wear forever" }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "An Interview With Our Founder",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "left"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our founder's vision is to create thoughtfully designed jewellery that becomes part of your everyday story.</p><p><strong>OMNISELLE FOUNDER &amp; CREATIVE DIRECTOR</strong></p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": ["media", "eyebrow", "heading", "text"],
+      "settings": {
+        "media_position": "right",
+        "content_alignment": "left",
+        "section_width": "page",
+        "column_gap": 96,
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "design_vision": {
+      "type": "image-with-text",
+      "blocks": {
+        "media": {
+          "type": "media",
+          "settings": {
+            "alt": "Jewellery craft detail",
+            "desktop_image_ratio": "landscape",
+            "mobile_image_ratio": "landscape",
+            "focal_point": "center"
+          }
+        },
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": { "text": "Our vision" }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Design & Vision",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "left"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We pair enduring craftsmanship with a modern point of view, creating expressive pieces designed to be worn, treasured and passed on.</p>",
+            "text_size": "medium"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": { "label": "Discover more", "style": "tertiary" }
+        }
+      },
+      "block_order": ["media", "eyebrow", "heading", "text", "button"],
+      "settings": {
+        "media_position": "left",
+        "content_alignment": "left",
+        "section_width": "page",
+        "column_gap": 96,
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "benefits": {
+      "type": "icon-with-text",
+      "blocks": {
+        "quality": {
+          "type": "item",
+          "settings": {
+            "heading": "Quality That Lasts",
+            "text": "<p>Every piece is covered by our two-year warranty.</p>"
+          }
+        },
+        "sustainable": {
+          "type": "item",
+          "settings": {
+            "heading": "Sustainably Made",
+            "text": "<p>Handcrafted from responsibly sourced materials.</p>"
+          }
+        },
+        "service": {
+          "type": "item",
+          "settings": {
+            "heading": "Premium Service",
+            "text": "<p>Thoughtful service from discovery to delivery.</p>"
+          }
+        },
+        "gift": {
+          "type": "item",
+          "settings": {
+            "heading": "Gift Wrapping",
+            "text": "<p>Complimentary gift wrap for every special moment.</p>"
+          }
+        }
+      },
+      "block_order": ["quality", "sustainable", "service", "gift"],
+      "settings": {
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "section_width": "contained",
+        "icon_size": "small",
+        "content_gap": 12,
+        "column_gap": 32,
+        "row_gap": 32,
+        "heading_size": "h4",
+        "heading_tag": "h3",
+        "text_size": "small",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Join Our Community",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "alignment": "center"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sign up for our newsletter to receive stories, new collections and private offers.</p>",
+            "text_size": "body"
+          }
+        },
+        "form": {
+          "type": "newsletter_form",
+          "settings": {
+            "email_label": "Email address",
+            "email_placeholder": "Enter your email",
+            "hide_label": true,
+            "show_required_marker": false,
+            "button_label": "Subscribe",
+            "button_style": "primary",
+            "form_layout": "inline",
+            "success_message": "Thank you for subscribing."
+          }
+        }
+      },
+      "block_order": ["heading", "text", "form"],
+      "settings": {
+        "overlay_opacity": 0,
+        "height_mode": "fixed",
+        "height_desktop": 480,
+        "height_mobile": 420,
+        "center_text": true,
+        "content_vertical": "center",
+        "content_horizontal": "center",
+        "fill_content_container": false,
+        "container_width": 720,
+        "container_width_mobile": 320,
+        "content_width": 520,
+        "section_width": "full",
+        "container_padding": 64,
+        "container_padding_mobile": 24,
+        "block_gap": 20,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "about_intro",
+    "collection_quote",
+    "sustainability",
+    "founder_story",
+    "design_vision",
+    "benefits",
+    "newsletter"
+  ]
+}

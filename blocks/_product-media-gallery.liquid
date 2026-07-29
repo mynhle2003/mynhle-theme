@@ -1,0 +1,203 @@
+{% assign product = closest.product | default: product %}
+{% render 'product-media-gallery', product: product, selected_variant: product.selected_or_first_available_variant, block: block %}
+
+{% schema %}
+{
+  "name": "Product media gallery",
+  "settings": [
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Desktop layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        }
+      ],
+      "default": "grid"
+    },
+{
+  "type": "select",
+  "id": "image_zoom",
+  "label": "Image zoom",
+  "options": [
+    {
+      "value": "open_lightbox",
+      "label": "Open lightbox"
+    },
+    {
+      "value": "click_hover",
+      "label": "Click and hover"
+    },
+    {
+      "value": "none",
+      "label": "No zoom"
+    }
+  ],
+  "default": "open_lightbox"
+},
+{
+  "type": "select",
+  "id": "grid_columns",
+      "label": "Grid columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ],
+      "default": "2",
+      "visible_if": "{{ block.settings.desktop_layout == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "grid_layout",
+      "label": "Grid layout",
+      "options": [
+        {
+          "value": "editorial",
+          "label": "Editorial 1–2–1–2"
+        },
+        {
+          "value": "uniform",
+          "label": "Uniform columns"
+        }
+      ],
+      "default": "editorial",
+      "visible_if": "{{ block.settings.desktop_layout == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "carousel_thumbnails",
+      "label": "Carousel thumbnails",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "left",
+      "visible_if": "{{ block.settings.desktop_layout == 'carousel' }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Media gap",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Desktop media ratio",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Original"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "mobile_media_ratio",
+      "label": "Mobile media ratio",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Original"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "media_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Crop to fill"
+        },
+        {
+          "value": "contain",
+          "label": "Show entire image"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile_pagination",
+      "label": "Show mobile pagination",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile_thumbnails",
+      "label": "Show mobile thumbnails",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_size",
+      "label": "Thumbnail size",
+      "min": 48,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_gap",
+      "label": "Thumbnail gap",
+      "min": 4,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    }
+  ]
+}
+{% endschema %}

@@ -11,12 +11,76 @@
   "type": "header",
   "name": "t:general.header",
   "sections": {
+    "announcement_bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "SUPER SALE UP TO 40% OFF",
+            "heading_size": "h6",
+            "heading_tag": "h6",
+            "alignment": "left"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "SHOP NOW",
+            "link": "/",
+            "style": "tertiary",
+            "alignment": "left",
+            "open_in_new_tab": false
+          }
+        },
+        "countdown_timer_EJFhFA": {
+          "type": "countdown_timer",
+          "settings": {
+            "label": "",
+            "end_at": "2026-08-31T23:59:59Z"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "button",
+        "countdown_timer_EJFhFA"
+      ],
+      "settings": {
+        "text_behavior": "show_all",
+        "autoplay_interval": 5,
+        "navigator_style": "arrows",
+        "font_weight": "400",
+        "height_desktop": 64,
+        "height_mobile": 55,
+        "section_width": "full",
+        "color_scheme": "scheme-3"
+      }
+    },
     "header": {
       "type": "header",
-      "settings": {}
+      "settings": {
+        "menu": "main-menu",
+        "sticky_behavior": "none",
+        "enable_transparent_header": true,
+        "transparent_color_scheme": "",
+        "show_border": false,
+        "height_desktop": 84,
+        "height_mobile": 60,
+        "mega_menu_animation": "slide_down",
+        "mega_menu_animation_duration": 250,
+        "show_search": true,
+        "show_localization": true,
+        "show_country_flag": true,
+        "show_account": true,
+        "show_cart": true,
+        "section_width": "full",
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
+    "announcement_bar",
     "header"
-  ],
+  ]
 }

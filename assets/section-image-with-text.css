@@ -1,0 +1,333 @@
+.image-with-text {
+    display: block;
+    background: var(--gradient-background, var(--color-background));
+  }
+
+  .image-with-text__inner {
+    display: grid;
+    width: 100%;
+    max-width: var(--page-width);
+    align-items: center;
+    margin-inline: auto;
+    gap: var(--image-with-text-column-gap);
+    grid-template-columns: minmax(0, 790fr) minmax(0, 770fr);
+  }
+
+  .image-with-text--full .image-with-text__inner {
+    max-width: none;
+    padding-inline: var(--page-margin);
+  }
+
+  .image-with-text--media-right .image-with-text__media-collage {
+    order: 2;
+  }
+
+  .image-with-text--media-right .image-with-text__content {
+    order: 1;
+  }
+
+  .image-with-text__media-collage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+
+  .image-with-text__media-collage--square { aspect-ratio: 1; }
+  .image-with-text__media-collage--landscape { aspect-ratio: 4 / 3; }
+
+  .image-with-text__media {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+    background: var(--color-variant-component-background);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .image-with-text__media--base {
+    inset: 0;
+    width: 100%;
+  }
+
+  .image-with-text__media--foreground {
+    z-index: 1;
+    top: 13.6%;
+    left: 0;
+    width: 46.1%;
+    aspect-ratio: 4 / 5;
+  }
+
+  .image-with-text__media--foreground.image-with-text__media--square { aspect-ratio: 1; }
+  .image-with-text__media--foreground.image-with-text__media--landscape { aspect-ratio: 4 / 3; }
+
+  .image-with-text--media-right .image-with-text__media--foreground {
+    right: 0;
+    left: auto;
+  }
+
+  .image-with-text__image,
+  .image-with-text__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--image-with-text-focal-point);
+  }
+
+  .image-with-text__placeholder {
+    color: color-mix(in srgb, var(--color-heading) 18%, transparent);
+  }
+
+  .image-with-text__content {
+    display: flex;
+    width: min(100%, 674px);
+    flex-direction: column;
+    justify-self: center;
+    color: var(--color-text);
+  }
+
+  .image-with-text__content--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .image-with-text__content--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .image-with-text__content--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .image-with-text__eyebrow {
+    margin: 0 0 8px;
+    color: var(--color-text);
+    font-size: var(--font-caption);
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .image-with-text__heading {
+    margin: 0;
+    color: var(--color-heading);
+  }
+
+  .image-with-text__heading--h2,
+  .image-with-text__heading--large {
+    font-size: var(--font-h2-size);
+    line-height: var(--font-h2-line-height);
+  }
+
+  .image-with-text__heading--h3,
+  .image-with-text__heading--medium {
+    font-size: var(--font-h3-size);
+    line-height: var(--font-h3-line-height);
+  }
+
+  .image-with-text__text {
+    margin-top: 16px;
+    color: var(--color-text);
+    letter-spacing: var(--body-letter-spacing);
+    text-transform: none;
+  }
+
+  .image-with-text__text.image-with-text__text--x-large { font-size: var(--font-body-large); line-height: 1.5; }
+  .image-with-text__text.image-with-text__text--large { font-size: var(--font-body-base); line-height: 1.5; }
+  .image-with-text__text.image-with-text__text--medium { font-size: var(--font-body-small); line-height: 1.5; }
+  .image-with-text__text.image-with-text__text--small { font-size: var(--font-caption); line-height: 1.45; }
+  .image-with-text__text.image-with-text__text--x-small { font-size: 11px; line-height: 1.4; }
+
+  .image-with-text__button-block {
+    margin-top: 24px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .image-with-text--media-count-2 .image-with-text__inner {
+      display: flex;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media-collage {
+      display: flex;
+      width: 50%;
+      flex: 0 0 50%;
+      align-items: center;
+      justify-content: flex-end;
+      aspect-ratio: auto;
+      margin-left: 79px;
+      margin-right: 43px;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media {
+      position: relative;
+      inset: auto;
+      flex: none;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--base {
+      width: calc(400 / 658 * 100%);
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--foreground,
+    .image-with-text--media-count-2.image-with-text--media-right .image-with-text__media--foreground {
+      position: absolute;
+      top: 50%;
+      right: auto;
+      left: 0;
+      width: calc(364 / 658 * 100%);
+      transform: translateY(-50%);
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--portrait {
+      aspect-ratio: 4 / 5;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--square {
+      aspect-ratio: 1;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--landscape {
+      aspect-ratio: 4 / 3;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__content {
+      min-width: 0;
+      margin-inline: auto;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    .image-with-text__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media-collage {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: flex-end;
+      margin-inline: 0;
+      aspect-ratio: auto;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media {
+      position: relative;
+      inset: auto;
+      flex: none;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--base {
+      width: calc(400 / 658 * 100%);
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--foreground,
+    .image-with-text--media-count-2.image-with-text--media-right .image-with-text__media--foreground {
+      position: absolute;
+      top: 50%;
+      right: auto;
+      left: 0;
+      width: calc(364 / 658 * 100%);
+      transform: translateY(-50%);
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--portrait {
+      aspect-ratio: 4 / 5;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--square {
+      aspect-ratio: 1;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--landscape {
+      aspect-ratio: 4 / 3;
+    }
+
+    .image-with-text__content {
+      min-width: 0;
+      padding-inline: 16px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .image-with-text__inner {
+      display: flex;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      padding-block: calc(var(--section-padding-top) * 0.75) calc(var(--section-padding-bottom) * 0.75);
+      gap: 40px;
+    }
+
+    .image-with-text--full .image-with-text__inner {
+      padding-inline: var(--page-margin);
+    }
+
+    .image-with-text--media-right .image-with-text__media-collage,
+    .image-with-text--media-left .image-with-text__media-collage {
+      order: 1;
+    }
+
+    .image-with-text--media-right .image-with-text__content,
+    .image-with-text--media-left .image-with-text__content {
+      order: 2;
+    }
+
+    .image-with-text__media-collage--mobile-square { aspect-ratio: 1; }
+    .image-with-text__media-collage--mobile-landscape { aspect-ratio: 4 / 3; }
+
+    .image-with-text__media--foreground {
+      top: 18%;
+      width: 54%;
+    }
+
+    .image-with-text__media--foreground.image-with-text__media--mobile-portrait { aspect-ratio: 4 / 5; }
+    .image-with-text__media--foreground.image-with-text__media--mobile-square { aspect-ratio: 1; }
+    .image-with-text__media--foreground.image-with-text__media--mobile-landscape { aspect-ratio: 4 / 3; }
+
+    .image-with-text--media-count-2 .image-with-text__media-collage {
+      display: flex;
+      width: auto;
+      flex: none;
+      align-items: center;
+      justify-content: flex-end;
+      margin-inline: 31px;
+      aspect-ratio: auto;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media {
+      position: relative;
+      inset: auto;
+      flex: none;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--base {
+      width: calc(200 / 281 * 100%);
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--foreground,
+    .image-with-text--media-count-2.image-with-text--media-right .image-with-text__media--foreground {
+      position: absolute;
+      top: 50%;
+      right: auto;
+      left: 0;
+      width: calc(156 / 281 * 100%);
+      transform: translateY(-50%);
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--mobile-portrait {
+      aspect-ratio: 4 / 5;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--mobile-square {
+      aspect-ratio: 1;
+    }
+
+    .image-with-text--media-count-2 .image-with-text__media--mobile-landscape {
+      aspect-ratio: 4 / 3;
+    }
+
+    .image-with-text__content {
+      width: 100%;
+      padding-inline: 0;
+    }
+  }

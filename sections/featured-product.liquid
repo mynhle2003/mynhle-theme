@@ -1,0 +1,376 @@
+{% render 'section-stylesheet', asset: 'section-featured-product.css', defer_on_home: true %}
+{% render 'section-stylesheet', asset: 'product-page.css', defer_on_home: true %}
+{% render 'swiper-stylesheet', defer_on_home: true %}
+
+{% assign featured_product = section.settings.product %}
+
+{% if featured_product != blank %}
+  {% assign form_id = 'product-form-' | append: section.id %}
+  {% if template.suffix != blank %}{% assign form_id = form_id | append: '-' | append: template.suffix %}{% endif %}
+  <product-page
+    class="product-page featured-product color-scheme color-{{ section.settings.color_scheme.id }}{% if section.settings.section_width == 'full' %} full-width{% endif %}"
+    data-product-context="featured-product"
+    data-update-url="false"
+    data-section-id="{{ section.id }}"
+    data-product-id="{{ featured_product.id }}"
+    data-product-url="{{ featured_product.url }}"
+    data-product-handle="{{ featured_product.handle }}"
+    data-form-id="{{ form_id }}"
+    data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
+    data-show-currency-code="{{ settings.show_currency_code }}"
+    data-add-to-cart-label="{{ 'product.add_to_cart' | t | escape }}"
+    data-sold-out-label="{{ 'product.sold_out' | t | escape }}"
+    data-unavailable-label="{{ 'product.unavailable' | t | escape }}"
+    data-adding-to-cart-label="{{ 'product.adding_to_cart' | t | escape }}"
+    data-add-to-cart-error="{{ 'product.add_to_cart_error' | t | escape }}"
+    data-in-stock-label="{{ 'product.in_stock' | t | escape }}"
+    data-only-items-left-label="{{ 'product.only_items_left' | t: count: '[count]' | escape }}"
+    data-deferred-module="{{ 'product-page.js' | asset_url }}"
+    style="--product-layout-gap: {{ section.settings.desktop_gap }}px; --product-media-width: {{ section.settings.media_width }}%; --product-mobile-gap: {{ section.settings.mobile_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="featured-product__inner section-spacing{% if section.settings.section_width == 'page' %} featured-product__inner--page{% endif %}">
+      <div class="product-page__layout">
+        {% content_for 'blocks', closest.product: featured_product %}
+      </div>
+    </div>
+    <script type="application/json" data-product-variants>{{ featured_product.variants | json }}</script>
+    <script type="application/json" data-product-media>{{ featured_product.media | json }}</script>
+    <p class="visually-hidden" data-product-status role="status" aria-live="polite"></p>
+  </product-page>
+{% elsif request.design_mode or request.visual_preview_mode %}
+  <div
+    class="product-page featured-product featured-product--placeholder color-scheme color-{{ section.settings.color_scheme.id }}{% if section.settings.section_width == 'full' %} full-width{% endif %}"
+    style="--product-layout-gap: {{ section.settings.desktop_gap }}px; --product-media-width: {{ section.settings.media_width }}%; --product-mobile-gap: {{ section.settings.mobile_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="featured-product__inner section-spacing{% if section.settings.section_width == 'page' %} featured-product__inner--page{% endif %}">
+      <div class="featured-product__placeholder-layout">
+        <div class="featured-product__placeholder-media" aria-hidden="true">
+          {% render 'media-placeholder',
+            class_name: 'featured-product__placeholder-image',
+            asset_name: 'placeholder-image-product-1.svg',
+            loading: 'eager',
+            fetchpriority: 'high'
+          %}
+        </div>
+
+        <div class="featured-product__placeholder-details">
+          <p class="featured-product__placeholder-notice">{{ 'featured_product.select_product' | t }}</p>
+          <h2 class="product-title product-title--h2">{{ 'onboarding.product_title' | t }}</h2>
+          <div class="product-price product-price--medium">
+            <span class="product-price__current">{% render 'money', amount: 0 %}</span>
+          </div>
+
+          <div class="featured-product__placeholder-options" aria-hidden="true">
+            <span class="featured-product__placeholder-label"></span>
+            <div class="featured-product__placeholder-values">
+              <span class="featured-product__placeholder-value">S</span>
+              <span class="featured-product__placeholder-value">M</span>
+              <span class="featured-product__placeholder-value">L</span>
+            </div>
+          </div>
+
+          <div class="featured-product__placeholder-actions" aria-hidden="true">
+            <span class="featured-product__placeholder-quantity">
+              <span>−</span>
+              <span>1</span>
+              <span>+</span>
+            </span>
+            <span class="product-buy-buttons__add">{{ 'product.add_to_cart' | t }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+
+
+{% schema %}
+{
+  "name": "Featured product",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "_product-media-gallery"
+    },
+    {
+      "type": "_product-details"
+    },
+    {
+      "type": "product-sticky-add-to-cart"
+    }
+  ],
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Container width",
+      "options": [
+        {
+          "value": "page",
+          "label": "Page"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "range",
+      "id": "desktop_gap",
+      "label": "Desktop column gap",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "media_width",
+      "label": "Desktop media width",
+      "min": 40,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "default": 58
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile content gap",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "presets": [
+    {
+      "name": "Featured product",
+      "category": "Product discovery",
+      "blocks": [
+        {
+          "type": "_product-media-gallery",
+          "settings": {
+            "desktop_layout": "carousel",
+            "image_zoom": "open_lightbox",
+            "carousel_thumbnails": "left",
+            "gap": 12,
+            "media_ratio": "portrait",
+            "mobile_media_ratio": "portrait",
+            "media_fit": "cover",
+            "show_mobile_pagination": true,
+            "show_mobile_thumbnails": true,
+            "thumbnail_size": 64,
+            "thumbnail_gap": 8
+          }
+        },
+        {
+          "type": "_product-details",
+          "settings": {
+            "enable_sticky": true,
+            "desktop_top_offset": 24
+          },
+          "blocks": [
+            {
+              "type": "product-title",
+              "settings": {
+                "heading_size": "h2",
+                "html_tag": "h2"
+              }
+            },
+            {
+              "type": "product-price",
+              "settings": {
+                "price_size": "medium",
+                "show_discount_percentage": false
+              }
+            },
+            {
+              "type": "product-rating",
+              "settings": {
+                "show_when_empty": false,
+                "empty_label": "No reviews yet"
+              }
+            },
+            {
+              "type": "product-metafield",
+              "settings": {
+                "namespace": "custom",
+                "key": "summary",
+                "style": "full"
+              }
+            },
+            {
+              "type": "product-option-picker",
+              "settings": {
+                "show_variant_labels": true,
+                "picker_type": "button",
+                "enable_color_swatches": true,
+                "swatch_type": "color",
+                "enable_size_chart": false,
+                "size_guide": "Size guide",
+                "size_chart": "Size chart",
+                "size_chart_page": ""
+              }
+            },
+            {
+              "type": "product-inventory"
+            },
+            {
+              "type": "product-buy-buttons",
+              "settings": {
+                "button_layout": "inline",
+                "show_quantity": true,
+                "show_dynamic_checkout": true
+              }
+            },
+            {
+              "type": "product-usp-list",
+              "settings": {
+                "columns_desktop": "4",
+                "columns_mobile": "2",
+                "text_size": "small",
+                "icon_size": "small"
+              },
+              "blocks": [
+                {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "truck",
+                    "text": "<p>Free Shipping $49+</p>"
+                  }
+                },
+                {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "return",
+                    "text": "<p>Free Returns</p>"
+                  }
+                },
+                {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "shield",
+                    "text": "<p>Lifetime Warranty</p>"
+                  }
+                },
+                {
+                  "type": "product-benefit-item",
+                  "settings": {
+                    "icon": "sparkles",
+                    "text": "<p>Sustainably Made</p>"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "product-accordion-group",
+              "blocks": [
+                {
+                  "type": "product-accordion",
+                  "settings": {
+                    "heading": "Description",
+                    "heading_size": "h5",
+                    "html_tag": "h3",
+                    "content_source": "description",
+                    "metafield_namespace": "custom",
+                    "metafield_key": "summary",
+                    "content": "",
+                    "show_divider": true,
+                    "open_by_default": false,
+                    "show_view_more": true,
+                    "content_max_height": 240
+                  }
+                },
+                {
+                  "type": "product-accordion",
+                  "settings": {
+                    "heading": "Care guide",
+                    "heading_size": "h5",
+                    "html_tag": "h3",
+                    "content_source": "manual",
+                    "metafield_namespace": "custom",
+                    "metafield_key": "summary",
+                    "content": "<p>Store each piece separately, avoid contact with water and chemicals, and gently wipe it with a soft dry cloth after wear.</p>",
+                    "show_divider": true,
+                    "open_by_default": false,
+                    "show_view_more": true,
+                    "content_max_height": 240
+                  }
+                },
+                {
+                  "type": "product-accordion",
+                  "settings": {
+                    "heading": "Shipping & returns",
+                    "heading_size": "h5",
+                    "html_tag": "h3",
+                    "content_source": "manual",
+                    "metafield_namespace": "custom",
+                    "metafield_key": "summary",
+                    "content": "<p>Available delivery methods and estimated times are shown at checkout. Eligible unworn items may be returned in their original condition and packaging.</p>",
+                    "show_divider": true,
+                    "open_by_default": false,
+                    "show_view_more": true,
+                    "content_max_height": 240
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

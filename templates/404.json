@@ -7,11 +7,51 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
- {
+{
   "sections": {
     "main": {
       "type": "404",
-      "settings": {}
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "404 page not found",
+            "heading_size": "h2",
+            "heading_tag": "h1",
+            "alignment": "center"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The page you requested does not exist.</p>",
+            "text_size": "medium"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Return home",
+            "url": "/"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "overlay_opacity": 20,
+        "height_desktop": 560,
+        "height_mobile": 480,
+        "content_width": 480,
+        "content_horizontal": "center",
+        "content_vertical": "center",
+        "section_width": "full",
+        "content_surface": false,
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [

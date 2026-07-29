@@ -9,12 +9,169 @@
  */
 {
   "sections": {
+    "collection_list_argTGR": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_card_Bem9Hi": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "puzzle-collection",
+            "title": "Puzzle Collection",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 20
+          }
+        },
+        "collection_card_cmVa8G": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "dome-collection",
+            "title": "Dôme Collection",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 20
+          }
+        },
+        "collection_card_TXYgm4": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "charlotte-collection",
+            "title": "Charlotte Collection",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 20
+          }
+        },
+        "collection_card_hFAJVc": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "stevie-collection",
+            "title": "Stevie Collection",
+            "show_product_count": true,
+            "eyebrow": "",
+            "button_label": "",
+            "button_style": "tertiary",
+            "content_position": "bottom",
+            "focal_point": "center center",
+            "override_color_scheme": true,
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "collection_card_Bem9Hi",
+        "collection_card_cmVa8G",
+        "collection_card_TXYgm4",
+        "collection_card_hFAJVc"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "layout": "grid",
+        "section_width": "full",
+        "column_gap": 16,
+        "header_gap": 48,
+        "layout_desktop": "slider",
+        "layout_mobile": "slider",
+        "show_pagination": true,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "image_ratio": "portrait",
+        "card_alignment": "center",
+        "card_gap": 20,
+        "card_heading_size": "h4",
+        "card_heading_tag": "h3",
+        "height_desktop": "medium",
+        "height_mobile": "medium",
+        "padding_top": 10,
+        "padding_bottom": 12,
+        "color_scheme": ""
+      }
+    },
+    "collection_breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "alignment": "flex-start",
+        "section_width": "full",
+        "text_case": "normal",
+        "show_home_link": true,
+        "home_label": "Home",
+        "show_collections_link": true,
+        "collections_label": "Collections",
+        "current_label_source": "collection",
+        "current_label": "",
+        "separator_style": "slash",
+        "item_gap": 8,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "color_scheme": "scheme-1"
+      }
+    },
     "main": {
       "type": "collection",
-      "settings": {}
+      "blocks": {
+        "promotion": {
+          "type": "promotion",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "",
+            "heading": "A Curation Of Modern Classics",
+            "heading_size": "lg",
+            "heading_tag": "h2",
+            "button_label": "Shop now",
+            "link": "",
+            "content_position": "center",
+            "focal_point": "center center",
+            "color_scheme": "scheme-3",
+            "overlay_opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "promotion"
+      ],
+      "settings": {
+        "custom_heading": "",
+        "fallback_description": "<p>Explore our complete collection of thoughtfully crafted jewelry, from timeless everyday essentials to statement pieces designed to celebrate life's most meaningful moments. Discover necklaces, rings, earrings, bracelets, and more in one place.</p>",
+        "text_size": "medium",
+        "show_read_more": true,
+        "header_padding_top": 20,
+        "header_padding_bottom": 20,
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "product_gap": 8,
+        "show_card_actions": true,
+        "enable_quick_view": true,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "promotion_after": 4,
+        "padding_bottom": 56,
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
+    "collection_list_argTGR",
+    "collection_breadcrumb",
     "main"
   ]
 }

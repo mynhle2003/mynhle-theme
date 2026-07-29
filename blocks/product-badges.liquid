@@ -1,0 +1,16 @@
+{% doc %}
+  Renders automatic product badges.
+{% enddoc %}
+{% assign product = closest.product | default: product %}
+{% assign variant = product.selected_or_first_available_variant %}
+<div class="product-badges" data-product-badges {{ block.shopify_attributes }}>
+  {% if product.tags contains 'New' %}<span class="product-badge product-badge--new">{{ 'product_card.new' | t }}</span>{% endif %}
+  {% if settings.show_sale_badge %}<span class="product-badge product-badge--sale" data-product-badge-sale{% unless variant.compare_at_price > variant.price %} hidden{% endunless %}>{{ 'product_card.sale' | t }}</span>{% endif %}
+  {% if settings.show_sold_out_badge %}<span class="product-badge product-badge--sold-out" data-product-badge-sold-out{% if variant.available %} hidden{% endif %}>{{ 'product_card.sold_out' | t }}</span>{% endif %}
+</div>
+{% schema %}
+{
+  "name": "Product badges",
+  "settings": []
+}
+{% endschema %}

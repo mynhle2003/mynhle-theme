@@ -1,0 +1,26 @@
+{% if variant != blank %}
+  {% assign on_sale = false %}
+  {% if variant.compare_at_price > variant.price %}{% assign on_sale = true %}{% endif %}
+  {% assign discount_amount = variant.compare_at_price | minus: variant.price %}
+  {% assign discount_percentage = discount_amount | times: 100.0 | divided_by: variant.compare_at_price | round %}
+  <div class="product-price product-price--{{ block.settings.price_size }}{% if on_sale %} product-price--sale{% endif %}" data-product-price {{ block.shopify_attributes }}>
+    <span class="product-price__current" data-price>{% render 'money', amount: variant.price %}</span>
+    <s class="product-price__compare{% unless on_sale %} is-hidden{% endunless %}" data-compare-price>{% render 'money', amount: variant.compare_at_price %}</s>
+    <small class="product-price__unit" data-unit-price{% if variant.unit_price_measurement == blank %} hidden{% endif %}>
+      {% if variant.unit_price_measurement != blank %}{% render 'money', amount: variant.unit_price %} / {{ variant.unit_price_measurement.reference_value }}{{ variant.unit_price_measurement.reference_unit }}{% endif %}
+    </small>
+    {% if settings.show_sale_badge %}
+      <span class="product-badge product-badge--sale product-price__sale-badge" data-sale-badge data-discount-mode="{{ block.settings.show_discount_percentage }}"{% unless on_sale %} hidden{% endunless %}>
+        <span data-sale-badge-value>{% if block.settings.show_discount_percentage %}{{ discount_percentage }}% OFF{% else %}{% render 'money', amount: discount_amount %} OFF{% endif %}</span>
+      </span>
+    {% endif %}
+    {% unless settings.hide_shipping_content %}
+      {% if cart.taxes_included or shop.shipping_policy.body != blank %}
+        <small class="product-price__shipping" data-shipping-content>
+          {% if cart.taxes_included %}{{ 'product.taxes_included' | t }}{% endif %}
+          {% if shop.shipping_policy.body != blank %} <a href="{{ shop.shipping_policy.url }}">{{ 'product.shipping_at_checkout' | t }}</a>{% endif %}
+        </small>
+      {% endif %}
+    {% endunless %}
+  </div>
+{% endif %}

@@ -11,6 +11,30 @@
   "sections": {
     "main": {
       "type": "cart",
+      "blocks": {
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "checkout": {
+          "type": "checkout_button",
+          "settings": {}
+        },
+        "discount": {
+          "type": "discount_code",
+          "settings": {}
+        },
+        "note": {
+          "type": "order_note",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "price",
+        "checkout",
+        "discount",
+        "note"
+      ],
       "settings": {}
     }
   },
