@@ -9,7 +9,7 @@
 %}
 
 <media-slideshow
-  class="slideshow slideshow--height-desktop-{{ section.settings.height_desktop }} slideshow--height-mobile-{{ section.settings.height_mobile }} color-scheme color-{{ section.settings.color_scheme.id }}"
+  class="slideshow slideshow--height-desktop-{{ section.settings.height_desktop }} slideshow--height-mobile-{{ section.settings.height_mobile }} color-scheme color-{{ section.settings.color_scheme.id }}{% if section.settings.section_width == 'full' %} full-width{% endif %}"
   style="
     --slideshow-pagination-color: {{ section.settings.pagination_color }};
     --slideshow-image-duration: {{ section.settings.autoplay_delay }}s;
@@ -384,6 +384,20 @@
       "id": "pagination_color",
       "label": "Pagination color",
       "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Theme settings"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        { "value": "page", "label": "Page width" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "full"
     },
     {
       "type": "color_scheme",
