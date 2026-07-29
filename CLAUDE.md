@@ -1,0 +1,1 @@
+/Users/beae/Documents/Shopify/mynhle-theme/AGENTS.md
