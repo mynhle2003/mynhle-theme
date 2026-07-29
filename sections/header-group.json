@@ -55,6 +55,65 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "logo": {
+          "type": "logo",
+          "settings": {
+            "text": "",
+            "width_desktop": 170,
+            "width_mobile": 120
+          }
+        },
+        "menu_badge": {
+          "type": "menu_badge",
+          "settings": {
+            "menu_item": "",
+            "text": "New"
+          }
+        },
+        "mega_menu_women_men": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Women;Men",
+            "menu": "",
+            "column_heading": "",
+            "columns": "3"
+          }
+        },
+        "mega_menu_promo_new": {
+          "type": "mega_menu_promo",
+          "settings": {
+            "menu_item": "Women;Men",
+            "image": "shopify://shop_images/promotion1.webp",
+            "heading": "New collection",
+            "heading_size": "h6",
+            "heading_tag": "h3",
+            "text": "Discover the latest pieces.",
+            "link_label": "Shop now",
+            "link": ""
+          }
+        },
+        "mega_menu_promo_featured": {
+          "type": "mega_menu_promo",
+          "settings": {
+            "menu_item": "Women;Men",
+            "image": "shopify://shop_images/lookbook.webp",
+            "heading": "Featured selection",
+            "heading_size": "h6",
+            "heading_tag": "h3",
+            "text": "Explore customer favorites.",
+            "link_label": "Discover",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo",
+        "menu_badge",
+        "mega_menu_women_men",
+        "mega_menu_promo_new",
+        "mega_menu_promo_featured"
+      ],
       "settings": {
         "menu": "main-menu",
         "sticky_behavior": "none",
@@ -63,8 +122,11 @@
         "show_border": false,
         "height_desktop": 84,
         "height_mobile": 60,
-        "mega_menu_animation": "slide_down",
+        "mega_menu_animation": "stagger_reveal",
         "mega_menu_animation_duration": 250,
+        "mega_menu_trigger": "hover",
+        "mega_menu_open_delay": 75,
+        "mega_menu_close_delay": 150,
         "show_search": true,
         "show_localization": true,
         "show_country_flag": true,

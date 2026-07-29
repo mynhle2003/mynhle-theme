@@ -55,6 +55,9 @@
   data-sticky-behavior="{{ section.settings.sticky_behavior }}"
   data-mega-menu-animation="{{ section.settings.mega_menu_animation }}"
   data-mega-menu-animation-duration="{{ section.settings.mega_menu_animation_duration }}"
+  data-mega-menu-trigger="{{ section.settings.mega_menu_trigger }}"
+  data-mega-menu-open-delay="{{ section.settings.mega_menu_open_delay }}"
+  data-mega-menu-close-delay="{{ section.settings.mega_menu_close_delay }}"
   data-transparent-header="{{ transparent_header_enabled }}"
   data-default-color-class="color-{{ section.settings.color_scheme.id }}"
   data-transparent-color-class="color-{{ section.settings.transparent_color_scheme.id }}"
@@ -119,10 +122,12 @@
                 <details class="header__submenu-disclosure{% if mega_menu_block != nil %} header__submenu-disclosure--mega{% endif %}">
                   <summary class="header__menu-link{% if link.child_active %} header__menu-link--active{% endif %}">
                     <span>{{ link.title | escape }}</span>
-                    {% if settings.navigation_dropdown_icon == 'plus' and mega_menu_block == nil %}
-                      <span class="header__dropdown-icon header__dropdown-icon--plus" aria-hidden="true"></span>
-                    {% else %}
-                      <span class="header__dropdown-icon header__dropdown-icon--chevron" aria-hidden="true">{% render 'icon', name: 'chevron-down' %}</span>
+                    {% if mega_menu_block == nil %}
+                      {% if settings.navigation_dropdown_icon == 'plus' %}
+                        <span class="header__dropdown-icon header__dropdown-icon--plus" aria-hidden="true"></span>
+                      {% else %}
+                        <span class="header__dropdown-icon header__dropdown-icon--chevron" aria-hidden="true">{% render 'icon', name: 'chevron-down' %}</span>
+                      {% endif %}
                     {% endif %}
                   </summary>
                   {% if mega_menu_block != nil %}
@@ -199,12 +204,14 @@
                               {% if promotion_matches_link and rendered_promotion_count < 2 %}
                                 {% assign rendered_promotion_count = rendered_promotion_count | plus: 1 %}
                                 <article class="header__mega-promo" {{ block.shopify_attributes }}>
-                                  {% if block.settings.image != blank %}
-                                    {% assign promotion_image_alt = block.settings.image.alt | default: block.settings.heading %}
-                                    {% render 'responsive-image', image: block.settings.image, max_width: 700, widths: '320, 480, 640, 700', sizes: '(min-width: 900px) min(21vw, 320px), 70vw', class: 'header__mega-promo-image', loading: 'lazy', alt: promotion_image_alt %}
-                                  {% else %}
-                                    {% render 'media-placeholder', class_name: 'header__mega-promo-image', asset_name: 'placeholder-image-default-4.svg' %}
-                                  {% endif %}
+                                  <div class="header__mega-promo-media">
+                                    {% if block.settings.image != blank %}
+                                      {% assign promotion_image_alt = block.settings.image.alt | default: block.settings.heading %}
+                                      {% render 'responsive-image', image: block.settings.image, max_width: 700, widths: '320, 480, 640, 700', sizes: '(min-width: 900px) min(21vw, 320px), 70vw', class: 'header__mega-promo-image', loading: 'lazy', alt: promotion_image_alt %}
+                                    {% else %}
+                                      {% render 'media-placeholder', class_name: 'header__mega-promo-image', asset_name: 'placeholder-image-default-4.svg' %}
+                                    {% endif %}
+                                  </div>
                                   <div class="header__mega-promo-content">
                                     {% if block.settings.heading != blank %}<{{ block.settings.heading_tag | default: 'h3' }} class="header__mega-promo-title jovie-heading--{{ block.settings.heading_size | default: 'medium' }} heading--{{ block.settings.heading_size | default: 'medium' }}">{{ block.settings.heading | escape }}</{{ block.settings.heading_tag | default: 'h3' }}>{% endif %}
                                     {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
@@ -548,11 +555,44 @@
         { "value": "none", "label": "None" },
         { "value": "fade", "label": "Fade" },
         { "value": "slide_down", "label": "Slide down" },
-        { "value": "scale", "label": "Soft scale" }
+        { "value": "scale", "label": "Soft scale" },
+        { "value": "stagger_reveal", "label": "Staggered reveal" }
       ],
-      "default": "slide_down"
+      "default": "stagger_reveal"
     },
     { "type": "range", "id": "mega_menu_animation_duration", "min": 100, "max": 500, "step": 50, "unit": "ms", "label": "Animation speed", "default": 250 },
+    {
+      "type": "select",
+      "id": "mega_menu_trigger",
+      "label": "Desktop interaction",
+      "options": [
+        { "value": "hover", "label": "Open on hover" },
+        { "value": "click", "label": "Open on click" }
+      ],
+      "default": "hover"
+    },
+    {
+      "type": "range",
+      "id": "mega_menu_open_delay",
+      "min": 0,
+      "max": 300,
+      "step": 25,
+      "unit": "ms",
+      "label": "Hover open delay",
+      "default": 75,
+      "visible_if": "{{ section.settings.mega_menu_trigger == 'hover' }}"
+    },
+    {
+      "type": "range",
+      "id": "mega_menu_close_delay",
+      "min": 0,
+      "max": 500,
+      "step": 25,
+      "unit": "ms",
+      "label": "Hover close delay",
+      "default": 150,
+      "visible_if": "{{ section.settings.mega_menu_trigger == 'hover' }}"
+    },
     { "type": "header", "content": "Actions" },
     { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
     { "type": "checkbox", "id": "show_localization", "label": "Show country and currency", "default": true },
@@ -796,9 +836,16 @@
           "type": "logo"
         },
         {
+          "type": "menu_badge",
+          "settings": {
+            "menu_item": "",
+            "text": "New"
+          }
+        },
+        {
           "type": "mega_menu",
           "settings": {
-            "menu_item": "Collection",
+            "menu_item": "Women;Men",
             "column_heading": "",
             "columns": "3"
           }
@@ -806,25 +853,25 @@
         {
           "type": "mega_menu_promo",
           "settings": {
-            "menu_item": "Collection",
-            "heading": "New Arrivals",
-            "heading_size": "h4",
+            "menu_item": "Women;Men",
+            "heading": "New collection",
+            "heading_size": "h6",
             "heading_tag": "h3",
-            "text": "Discover the latest pieces, selected for everyday use and lasting style.",
-            "link_label": "SHOP NEW ARRIVALS",
-            "link": "/collections/new-arrivals"
+            "text": "Discover the latest pieces.",
+            "link_label": "Shop now",
+            "link": ""
           }
         },
         {
           "type": "mega_menu_promo",
           "settings": {
-            "menu_item": "Collection",
-            "heading": "Best Sellers",
-            "heading_size": "h4",
+            "menu_item": "Women;Men",
+            "heading": "Featured selection",
+            "heading_size": "h6",
             "heading_tag": "h3",
-            "text": "Explore customer favorites loved for their exceptional craftsmanship and lasting beauty.",
-            "link_label": "SHOP BEST SELLERS",
-            "link": "/collections/best-sellers"
+            "text": "Explore customer favorites.",
+            "link_label": "Discover",
+            "link": ""
           }
         }
       ]

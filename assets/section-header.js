@@ -1,6 +1,7 @@
 if (!window.JovieHeaderMenus) {
   window.JovieHeaderMenus = true;
   const megaMenuAnimations = new WeakMap();
+  const megaMenuHoverStates = new WeakMap();
   const cartFeedbackHeaderStates = new WeakMap();
   let transparentHeaderFrame = 0;
 
@@ -95,7 +96,7 @@ if (!window.JovieHeaderMenus) {
     const panel = details.querySelector('.header__mega-panel');
     const type = header?.dataset.megaMenuAnimation || 'slide_down';
     const duration = Number.parseInt(header?.dataset.megaMenuAnimationDuration || '250', 10);
-    return { panel, type, duration };
+    return { header, panel, type, duration };
   };
 
   const getMegaMenuFrames = (type, opening) => {
@@ -112,24 +113,51 @@ if (!window.JovieHeaderMenus) {
     return opening ? frames : frames.slice().reverse();
   };
 
+  const cancelMegaMenuAnimations = (details) => {
+    const animations = megaMenuAnimations.get(details) || [];
+    animations.forEach((animation) => animation.cancel());
+    megaMenuAnimations.delete(details);
+  };
+
+  const trackMegaMenuAnimations = (details, animations) => {
+    megaMenuAnimations.set(details, animations);
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+      if (megaMenuAnimations.get(details) !== animations) return;
+      megaMenuAnimations.delete(details);
+      animations.forEach((animation) => animation.cancel());
+    });
+  };
+
   const animateMegaMenuOpen = (details) => {
     const { panel, type, duration } = getMegaMenuAnimation(details);
     if (!panel || type === 'none' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    megaMenuAnimations.get(details)?.cancel();
-    const animation = panel.animate(getMegaMenuFrames(type, true), {
-      duration,
-      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      fill: 'both'
-    });
-    megaMenuAnimations.set(details, animation);
-    animation.finished
-      .then(() => {
-        if (megaMenuAnimations.get(details) !== animation) return;
-        megaMenuAnimations.delete(details);
-        animation.cancel();
-      })
-      .catch(() => {});
+    cancelMegaMenuAnimations(details);
+    const animations = [];
+
+    if (type === 'stagger_reveal') {
+      const revealItems = panel.querySelectorAll('.header__mega-heading, .header__mega-list');
+      revealItems.forEach((item, index) => {
+        animations.push(item.animate(
+          [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }],
+          {
+            duration: Math.max(160, Math.round(duration * 0.72)),
+            delay: Math.min(index * 50, 200),
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'both'
+          }
+        ));
+      });
+    } else {
+      animations.push(panel.animate(getMegaMenuFrames(type, true), {
+        duration,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'both'
+      }));
+    }
+
+    if (animations.length === 0) return;
+    trackMegaMenuAnimations(details, animations);
   };
 
   const closeMegaMenu = (details, immediate = false) => {
@@ -137,10 +165,10 @@ if (!window.JovieHeaderMenus) {
 
     const { panel, type, duration } = getMegaMenuAnimation(details);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    megaMenuAnimations.get(details)?.cancel();
+    cancelMegaMenuAnimations(details);
 
-    if (immediate || !panel || type === 'none' || reduceMotion) {
-      megaMenuAnimations.delete(details);
+    if (immediate || !panel || type === 'none' || type === 'stagger_reveal' || reduceMotion) {
+      delete details.dataset.closing;
       details.open = false;
       return;
     }
@@ -151,10 +179,11 @@ if (!window.JovieHeaderMenus) {
       easing: 'cubic-bezier(0.4, 0, 1, 1)',
       fill: 'both'
     });
-    megaMenuAnimations.set(details, animation);
+    megaMenuAnimations.set(details, [animation]);
     animation.finished
       .then(() => {
-        if (megaMenuAnimations.get(details) !== animation) return;
+        const animations = megaMenuAnimations.get(details);
+        if (!animations || animations[0] !== animation) return;
         megaMenuAnimations.delete(details);
         delete details.dataset.closing;
         details.open = false;
@@ -162,6 +191,69 @@ if (!window.JovieHeaderMenus) {
       })
       .catch(() => {});
   };
+
+  const openMegaMenu = (details) => {
+    if (details.dataset.closing === 'true') {
+      cancelMegaMenuAnimations(details);
+      delete details.dataset.closing;
+      animateMegaMenuOpen(details);
+      return;
+    }
+    if (!details.open) details.open = true;
+  };
+
+  const getMegaMenuHoverState = (header) => {
+    let state = megaMenuHoverStates.get(header);
+    if (!state) {
+      state = { openTimer: 0, closeTimer: 0 };
+      megaMenuHoverStates.set(header, state);
+    }
+    return state;
+  };
+
+  const canHoverMegaMenu = (header) => {
+    if (header?.dataset.megaMenuTrigger !== 'hover') return false;
+    return window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches;
+  };
+
+  const scheduleMegaMenuOpen = (details) => {
+    const header = details.closest('[data-header]');
+    if (!canHoverMegaMenu(header)) return;
+
+    const state = getMegaMenuHoverState(header);
+    window.clearTimeout(state.openTimer);
+    window.clearTimeout(state.closeTimer);
+    const delay = Math.max(0, Number.parseInt(header.dataset.megaMenuOpenDelay || '75', 10));
+    state.openTimer = window.setTimeout(() => {
+      header.querySelectorAll('.header__submenu-disclosure--mega[open]').forEach((menu) => {
+        if (menu !== details) closeMegaMenu(menu, true);
+      });
+      openMegaMenu(details);
+    }, delay);
+  };
+
+  const scheduleMegaMenuClose = (details) => {
+    const header = details.closest('[data-header]');
+    if (!canHoverMegaMenu(header)) return;
+
+    const state = getMegaMenuHoverState(header);
+    window.clearTimeout(state.openTimer);
+    window.clearTimeout(state.closeTimer);
+    const delay = Math.max(0, Number.parseInt(header.dataset.megaMenuCloseDelay || '150', 10));
+    state.closeTimer = window.setTimeout(() => closeMegaMenu(details), delay);
+  };
+
+  document.addEventListener('pointerover', (event) => {
+    const details = event.target.closest?.('.header__submenu-disclosure--mega');
+    if (!details || details.contains(event.relatedTarget)) return;
+    scheduleMegaMenuOpen(details);
+  });
+
+  document.addEventListener('pointerout', (event) => {
+    const details = event.target.closest?.('.header__submenu-disclosure--mega');
+    if (!details || details.contains(event.relatedTarget)) return;
+    scheduleMegaMenuClose(details);
+  });
 
   document.addEventListener(
     'toggle',
@@ -179,7 +271,7 @@ if (!window.JovieHeaderMenus) {
       const header = details.closest('[data-header]');
       header?.querySelectorAll('.header__submenu-disclosure[open]').forEach((menu) => {
         if (menu !== details && menu.matches('.header__submenu-disclosure--mega')) {
-          closeMegaMenu(menu);
+          closeMegaMenu(menu, header.dataset.megaMenuTrigger === 'hover');
         } else if (menu !== details) {
           menu.open = false;
         }
