@@ -47,13 +47,9 @@
         "countdown_timer_EJFhFA"
       ],
       "settings": {
-        "text_behavior": "show_all",
-        "autoplay_interval": 5,
-        "navigator_style": "arrows",
-        "font_weight": "400",
-        "height_desktop": 64,
-        "height_mobile": 55,
         "section_width": "full",
+        "padding_top": 20,
+        "padding_bottom": 20,
         "color_scheme": "scheme-3"
       }
     },
